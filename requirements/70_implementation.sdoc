@@ -9,9 +9,9 @@ IMPORT_FROM_FILE: grammar.sgra
 
 [TEXT]
 STATEMENT: >>>
-Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6). The source identifier of each
-item is given in SOURCE. All items are Draft: no priority or acceptance
-criterion is agreed yet.
+Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6) and revised after the
+requirements review of 2026-12-03. The source identifier of each item is
+given in SOURCE. No priority or acceptance criterion is agreed yet.
 <<<
 
 [[SECTION]]
@@ -22,7 +22,7 @@ UID: SRD-325
 STATUS: Draft
 KIND: Constraint
 TITLE: Rust
-STATEMENT: The application code of the Service shall be written in Rust.
+STATEMENT: The server-side application code of the Service shall be written in Rust.
 RATIONALE: Third-party open-source libraries may be included, also when parts of them are written in another language. SQL, HTML, CSS and page scripts are not affected.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-01
 RELATIONS:
@@ -34,7 +34,7 @@ UID: SRD-326
 STATUS: Draft
 KIND: Constraint
 TITLE: PostgreSQL
-STATEMENT: The Service shall use PostgreSQL as its only database.
+STATEMENT: The Service shall keep its server-side persistent data in PostgreSQL and in no other database product.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-02
 RELATIONS:
 - TYPE: Parent
@@ -45,7 +45,7 @@ UID: SRD-327
 STATUS: Draft
 KIND: Constraint
 TITLE: Server-rendered pages
-STATEMENT: The Service shall render its user interface pages on the server.
+STATEMENT: The Service shall render its user interface pages on the server, except the offline part of the Field Client and Optional Modules.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-03
 RELATIONS:
 - TYPE: Parent
@@ -56,7 +56,7 @@ UID: SRD-328
 STATUS: Draft
 KIND: Constraint
 TITLE: htmx as only framework
-STATEMENT: The Service shall use htmx as its only client-side framework.
+STATEMENT: The Service shall use htmx as its only client-side framework outside the offline part of the Field Client and Optional Modules.
 RATIONALE: Small page scripts in JavaScript are allowed where a function needs them.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-03
 RELATIONS:
@@ -68,7 +68,7 @@ UID: SRD-329
 STATUS: Draft
 KIND: Constraint
 TITLE: Larger client-side code
-STATEMENT: The Service shall limit client-side code beyond small page scripts to the offline part of the Field Client and to optional modules.
+STATEMENT: The Service shall limit client-side code other than Page Scripts to the offline part of the Field Client and to Optional Modules.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-03
 RELATIONS:
 - TYPE: Parent
@@ -91,8 +91,8 @@ UID: SRD-331
 STATUS: Draft
 KIND: Constraint
 TITLE: Dedicated machine
-STATEMENT: The Service shall run on a single dedicated machine.
-RATIONALE: One of the two supported forms of deployment, with SRD-332.
+STATEMENT: The Service shall be installable on a single dedicated machine without a container runtime.
+RATIONALE: One of two alternative forms of deployment, with SRD-332.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-06, AD-02
 RELATIONS:
 - TYPE: Parent
@@ -103,7 +103,8 @@ UID: SRD-332
 STATUS: Draft
 KIND: Constraint
 TITLE: Docker image
-STATEMENT: The Service shall be delivered as a Docker image that runs on a standard container host.
+STATEMENT: The Service shall be delivered as a Docker image.
+RATIONALE: One of two alternative forms of deployment, with SRD-331.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-07, AD-02
 RELATIONS:
 - TYPE: Parent
@@ -114,7 +115,7 @@ UID: SRD-333
 STATUS: Draft
 KIND: Constraint
 TITLE: Independent components
-STATEMENT: The Service shall consist of components that are developed, delivered and updated separately.
+STATEMENT: The Service shall allow each component to be updated without changing the installed version of any other component.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-08
 RELATIONS:
 - TYPE: Parent
@@ -136,7 +137,7 @@ UID: SRD-335
 STATUS: Draft
 KIND: Constraint
 TITLE: Optional modules
-STATEMENT: The Service shall install each optional module separately.
+STATEMENT: Where an Optional Module is not installed, the Service shall provide all functions that do not belong to Optional Modules.
 SOURCE: docs/ideas/sto-suite-requirements.tex: IM-08
 RELATIONS:
 - TYPE: Parent
@@ -158,10 +159,10 @@ RELATIONS:
 UID: SRD-337
 STATUS: Draft
 KIND: Constraint
-TITLE: SAP adapter per installation
-STATEMENT: The Service shall adapt the SAP connector to the SAP landscape of each installation by configuration or by a customer-specific adapter.
-RATIONALE: No single SAP interface technology is prescribed.
-SOURCE: docs/ideas/sto-suite-requirements.tex: IM-09
+TITLE: SAP through REST APIs only
+STATEMENT: The Service shall connect to SAP only through the REST APIs of SAP S/4HANA.
+RATIONALE: See docs/decisions/0002-sap-rest-api.md.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IM-09; decision of the project owner, 2026-12-03
 RELATIONS:
 - TYPE: Parent
   VALUE: SYS-022

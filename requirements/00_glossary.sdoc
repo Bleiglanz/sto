@@ -27,7 +27,7 @@ STATEMENT: The person or system that deploys and monitors the Service.
 [TERM]
 UID: TRM-003
 TITLE: Event
-STATEMENT: A shutdown, turnaround or outage of one or more Units, planned and executed as one undertaking.
+STATEMENT: A shutdown, turnaround, outage or campaign of routine maintenance of one or more Units, planned and executed as one undertaking.
 
 [TERM]
 UID: TRM-004
@@ -82,7 +82,7 @@ STATEMENT: One piece of work requested for an Event.
 [TERM]
 UID: TRM-014
 TITLE: Scope Freeze
-STATEMENT: The date after which the scope of an Event may change only through the late-work approval route.
+STATEMENT: The date after which new scope of an Event is routed through the late-work approval route.
 
 [TERM]
 UID: TRM-015
@@ -97,7 +97,7 @@ STATEMENT: A step of a Work Package that is scheduled in P6.
 [TERM]
 UID: TRM-017
 TITLE: Job
-STATEMENT: A Work Package or Activity as executed in the field.
+STATEMENT: A Work Package as executed in the field.
 
 [TERM]
 UID: TRM-018
@@ -107,7 +107,7 @@ STATEMENT: Step-by-step instructions for an Activity.
 [TERM]
 UID: TRM-019
 TITLE: Template
-STATEMENT: A reusable pattern for scope lists, Work Packages or Activities.
+STATEMENT: A reusable pattern for scope lists, Work Packages, Activities or cost breakdown structures.
 
 [TERM]
 UID: TRM-020
@@ -173,3 +173,88 @@ STATEMENT: The ERP system of the customer.
 UID: TRM-032
 TITLE: P6
 STATEMENT: Oracle Primavera P6, the scheduler and master of the schedule.
+
+[TERM]
+UID: TRM-033
+TITLE: Alert
+STATEMENT: A message that the Service sends to a User about an event in the Service.
+
+[TERM]
+UID: TRM-034
+TITLE: Action Item
+STATEMENT: A task with owner, due date and status in the action register of an Event.
+
+[TERM]
+UID: TRM-035
+TITLE: Workflow
+STATEMENT: A configured sequence of steps, approvers and state transitions for a kind of object.
+
+[TERM]
+UID: TRM-036
+TITLE: Area
+STATEMENT: A part of the plant used to plan headcount and to assign Supervisors and Contractors.
+
+[TERM]
+UID: TRM-037
+TITLE: Emergent Work
+STATEMENT: Work found during execution that is not in the approved scope.
+
+[TERM]
+UID: TRM-038
+TITLE: Optional Module
+STATEMENT: A component of the Service that is installed only on request.
+
+[TERM]
+UID: TRM-039
+TITLE: Page Script
+STATEMENT: A script of a single page that uses no client-side framework other than htmx.
+
+[TERM]
+UID: TRM-040
+TITLE: Worker
+STATEMENT: A person of the Owner or of a Contractor who performs work in the field.
+
+[TERM]
+UID: TRM-041
+TITLE: Event Position
+STATEMENT: A function in the organisation of an Event, held by a named person.
+
+[TERM]
+UID: TRM-042
+TITLE: Control Centre
+STATEMENT: The team that coordinates execution of an Event.
+
+[TERM]
+UID: TRM-043
+TITLE: Scheduler
+STATEMENT: A User who maintains the schedule of an Event in P6.
+
+[TERM]
+UID: TRM-044
+TITLE: System
+STATEMENT: A group of equipment that is handed over to operations as one unit.
+
+[TERM]
+UID: TRM-045
+TITLE: Proposal
+STATEMENT: A result of an automated function that takes effect only after a User accepts or changes it.
+
+[TERM]
+UID: TRM-046
+TITLE: Rust
+STATEMENT: The programming language of the server-side code.
+
+[TERM]
+UID: TRM-047
+TITLE: Docker
+STATEMENT: The container format in which the Service can be delivered.
+
+[TERM]
+UID: TRM-048
+TITLE: Gantt
+STATEMENT: A bar chart of Activities over time.
+
+[TERM]
+UID: TRM-049
+TITLE: Android
+STATEMENT: A mobile operating system, together with iOS the target platform of the Field Client.

@@ -9,9 +9,10 @@ IMPORT_FROM_FILE: grammar.sgra
 
 [TEXT]
 STATEMENT: >>>
-Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6). The source identifier of each
-item is given in SOURCE. All items are Draft: no priority or acceptance
-criterion is agreed yet.
+Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6) and revised after the
+requirements review of 2026-12-03. The source identifier of each item is
+given in SOURCE. No priority or acceptance criterion is agreed yet.
+Not converted: CN-25 (not applicable: the Service is a stand-alone application).
 <<<
 
 [[SECTION]]
@@ -23,7 +24,7 @@ STATUS: Draft
 KIND: Interface
 TITLE: SAP maintenance objects, inbound
 STATEMENT: The Service shall read notifications, maintenance orders, operations, revisions, functional locations and equipment from SAP.
-RATIONALE: Fixed decision: SAP is the ERP system. Adapted for each installation (SRD-336).
+RATIONALE: Fixed decision: SAP is the ERP system. Connected through the REST APIs (SRD-337).
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-01
 RELATIONS:
 - TYPE: Parent
@@ -34,7 +35,7 @@ UID: SRD-052
 STATUS: Draft
 KIND: Interface
 TITLE: SAP write-back
-STATEMENT: The Service shall write operations, dates, confirmations and status to SAP.
+STATEMENT: The Service shall write operations, confirmations, status and the P6 dates of Activities to the corresponding SAP maintenance orders.
 RATIONALE: Fixed decision: SAP is the ERP system.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-02, FX-18, PL-19
 RELATIONS:
@@ -46,7 +47,7 @@ UID: SRD-053
 STATUS: Draft
 KIND: Functional
 TITLE: Write-back mode
-STATEMENT: The Service shall perform the write-back to SAP either automatically or on request of a User, as configured.
+STATEMENT: The Service shall write changes to SAP either automatically or on request of a User, as configured by an Administrator per object type.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-02
 RELATIONS:
 - TYPE: Parent
@@ -79,7 +80,7 @@ UID: SRD-056
 STATUS: Draft
 KIND: Interface
 TITLE: Purchasing status from SAP
-STATEMENT: The Service shall show the status of reservations, purchase requisitions and purchase orders from SAP.
+STATEMENT: The Service shall show the current SAP status of each reservation, purchase requisition and purchase order that the Service created in SAP.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-03, MT-01
 RELATIONS:
 - TYPE: Parent
@@ -101,9 +102,9 @@ UID: SRD-058
 STATUS: Draft
 KIND: Interface
 TITLE: P6 outbound
-STATEMENT: The Service shall transfer Activities with resources, durations, dates and logic links to P6.
-RATIONALE: Fixed decision: P6 is the scheduler and the master of the schedule.
-SOURCE: docs/ideas/sto-suite-requirements.tex: CN-09, PL-19
+STATEMENT: When a Planner releases a Work Package for scheduling, the Service shall create its Activities in P6 with resources, durations and logic links.
+RATIONALE: P6 owns all dates and calendars, so the Service sends no dates.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CN-09, PL-19; decision of the project owner, 2026-12-03
 RELATIONS:
 - TYPE: Parent
   VALUE: SYS-005
@@ -124,9 +125,9 @@ UID: SRD-060
 STATUS: Draft
 KIND: Functional
 TITLE: P6 as schedule master
-STATEMENT: If the dates of an Activity in the Service differ from the dates in P6, then the Service shall replace them with the dates from P6.
-RATIONALE: Fixed decision: P6 is the master of the schedule. A built-in scheduler (SH-01) is not applicable.
-SOURCE: docs/ideas/sto-suite-requirements.tex: CN-10, SH-02
+STATEMENT: When the Service receives the dates of an Activity from P6, the Service shall replace the dates of that Activity in the Service with the received dates.
+RATIONALE: P6 owns all dates and calendars.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CN-10, SH-02; decision of the project owner, 2026-12-03
 RELATIONS:
 - TYPE: Parent
   VALUE: SYS-005
@@ -184,7 +185,7 @@ UID: SRD-065
 STATUS: Draft
 KIND: Interface
 TITLE: Microsoft Project files
-STATEMENT: The Service shall import and export schedules in the MPP file format.
+STATEMENT: The Service shall import and export schedules in the Microsoft Project formats MPP and MSPDI.
 RATIONALE: Marked Review in the source: P6 is the scheduler.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-11
 RELATIONS:
@@ -207,7 +208,7 @@ UID: SRD-067
 STATUS: Draft
 KIND: Interface
 TITLE: Isolation system
-STATEMENT: The Service shall read the isolation status from an external lock-out or operations log system.
+STATEMENT: The Service shall show per Isolation the status read from the connected lock-out or operations log system.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-15
 RELATIONS:
 - TYPE: Parent
@@ -218,7 +219,7 @@ UID: SRD-068
 STATUS: Draft
 KIND: Interface
 TITLE: Document management system
-STATEMENT: The Service shall link to drawings and documents held in an external document management system.
+STATEMENT: The Service shall allow a User to link an equipment item or a Work Package to a document held in the connected document management system.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-21
 RELATIONS:
 - TYPE: Parent
@@ -307,7 +308,7 @@ UID: SRD-076
 STATUS: Draft
 KIND: Interface
 TITLE: PDF export
-STATEMENT: The Service shall export Work Packages, lists and reports as PDF files.
+STATEMENT: The Service shall export each Work Package, each report and each list view as a PDF file.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-13, RP-10
 RELATIONS:
 - TYPE: Parent
@@ -318,7 +319,7 @@ UID: SRD-077
 STATUS: Draft
 KIND: Interface
 TITLE: Business intelligence access
-STATEMENT: The Service shall provide read access to its data for external business intelligence and reporting tools.
+STATEMENT: The Service shall provide read access to its data for external business intelligence and reporting tools, restricted to the permissions of the Role of the accessing account.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-16, RP-11, RP-14
 RELATIONS:
 - TYPE: Parent
@@ -362,7 +363,7 @@ UID: SRD-081
 STATUS: Draft
 KIND: Functional
 TITLE: Configurable mapping
-STATEMENT: The Service shall allow an Administrator to configure field mappings and business rules of its interfaces without programming.
+STATEMENT: The Service shall allow an Administrator to configure the field mappings and value transformations of each interface through the user interface without redeploying the Service.
 SOURCE: docs/ideas/sto-suite-requirements.tex: CN-19
 RELATIONS:
 - TYPE: Parent
@@ -380,6 +381,72 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SYS-005
 
+[REQUIREMENT]
+UID: SRD-353
+STATUS: Draft
+KIND: Functional
+TITLE: SAP rejects a write
+STATEMENT: If SAP rejects a write, then the Service shall show the rejected record and the reason given by SAP to the User who triggered the write.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-005
+
+[REQUIREMENT]
+UID: SRD-354
+STATUS: Draft
+KIND: Functional
+TITLE: SAP unreachable
+STATEMENT: If SAP is not reachable, then the Service shall keep pending writes and send them when SAP is reachable again.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-005
+
+[REQUIREMENT]
+UID: SRD-355
+STATUS: Draft
+KIND: Functional
+TITLE: P6 rejects a transfer
+STATEMENT: If P6 rejects a transfer, then the Service shall show the rejected Activity and the reason given by P6 to the User who triggered the transfer.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-005
+
+[REQUIREMENT]
+UID: SRD-356
+STATUS: Draft
+KIND: Functional
+TITLE: P6 unreachable
+STATEMENT: If P6 is not reachable, then the Service shall keep pending transfers and send them when P6 is reachable again.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-005
+
+[REQUIREMENT]
+UID: SRD-358
+STATUS: Draft
+KIND: Functional
+TITLE: Invalid import rows
+STATEMENT: If an import file contains invalid rows, then the Service shall reject those rows and report each one with its row number and reason.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-005
+
+[REQUIREMENT]
+UID: SRD-359
+STATUS: Draft
+KIND: Functional
+TITLE: Rejected staged transfer
+STATEMENT: If a User rejects a staged data transfer, then the Service shall discard it and record the reason.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CN-18
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-005
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -390,7 +457,7 @@ UID: SRD-083
 STATUS: Draft
 KIND: Functional
 TITLE: Plant structure from SAP
-STATEMENT: The Service shall take the plant structure down to component level from SAP.
+STATEMENT: The Service shall build its plant structure from the functional locations and equipment read from SAP.
 SOURCE: docs/ideas/sto-suite-requirements.tex: MD-01
 RELATIONS:
 - TYPE: Parent
@@ -412,7 +479,7 @@ UID: SRD-085
 STATUS: Draft
 KIND: Functional
 TITLE: Material catalogue
-STATEMENT: The Service shall hold a material catalogue in which each article is linked to its pipe specifications.
+STATEMENT: The Service shall allow a User to link each article of the material catalogue to one or more pipe specifications.
 SOURCE: docs/ideas/sto-suite-requirements.tex: MD-06
 RELATIONS:
 - TYPE: Parent
@@ -445,7 +512,7 @@ UID: SRD-088
 STATUS: Draft
 KIND: Functional
 TITLE: Job library
-STATEMENT: The Service shall hold standard jobs per equipment type for reuse in later Events.
+STATEMENT: The Service shall hold Templates per equipment type for reuse in later Events.
 SOURCE: docs/ideas/sto-suite-requirements.tex: MD-02
 RELATIONS:
 - TYPE: Parent
@@ -467,7 +534,7 @@ UID: SRD-090
 STATUS: Draft
 KIND: Functional
 TITLE: Customer norms
-STATEMENT: The Service shall allow a User to add customer-specific Norms.
+STATEMENT: The Service shall allow a User to add Norms of the Owner.
 SOURCE: docs/ideas/sto-suite-requirements.tex: MD-03
 RELATIONS:
 - TYPE: Parent
@@ -489,8 +556,9 @@ UID: SRD-092
 STATUS: Draft
 KIND: Functional
 TITLE: Calendars and shift patterns
-STATEMENT: The Service shall hold working calendars and shift patterns per Contractor.
-SOURCE: docs/ideas/sto-suite-requirements.tex: MD-05
+STATEMENT: The Service shall read the working calendars and shift patterns of each Contractor from P6.
+RATIONALE: P6 owns all calendars.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MD-05; decision of the project owner, 2026-12-03
 RELATIONS:
 - TYPE: Parent
   VALUE: SYS-006
@@ -511,7 +579,7 @@ UID: SRD-094
 STATUS: Draft
 KIND: Functional
 TITLE: Cost data
-STATEMENT: The Service shall hold unit rates and cost data for estimating.
+STATEMENT: The Service shall hold unit rates per resource type and material type for estimating.
 SOURCE: docs/ideas/sto-suite-requirements.tex: MD-13, ES-05
 RELATIONS:
 - TYPE: Parent
@@ -533,30 +601,8 @@ UID: SRD-096
 STATUS: Draft
 KIND: Functional
 TITLE: Reuse of previous Events
-STATEMENT: The Service shall create a new Event from a previous Event or from selected Work Packages of a previous Event.
+STATEMENT: The Service shall create a new Event with copies of the Work Packages that a User selects from a previous Event.
 SOURCE: docs/ideas/sto-suite-requirements.tex: MD-09
-RELATIONS:
-- TYPE: Parent
-  VALUE: SYS-006
-
-[REQUIREMENT]
-UID: SRD-097
-STATUS: Draft
-KIND: Functional
-TITLE: Configurable lists and fields
-STATEMENT: The Service shall allow an Administrator to configure value lists and additional fields.
-SOURCE: docs/ideas/sto-suite-requirements.tex: MD-11, ON-09
-RELATIONS:
-- TYPE: Parent
-  VALUE: SYS-006
-
-[REQUIREMENT]
-UID: SRD-098
-STATUS: Draft
-KIND: Functional
-TITLE: Configurable data model
-STATEMENT: The Service shall allow an Administrator to define additional object types with their attributes without programming.
-SOURCE: docs/ideas/sto-suite-requirements.tex: MD-12
 RELATIONS:
 - TYPE: Parent
   VALUE: SYS-006

@@ -73,8 +73,6 @@ TITLE: Are connectors to systems other than SAP and P6 needed?
 STATEMENT: The source marks these items Review: in doubt because SAP is the ERP system and P6 the scheduler. Confirm or set them Obsolete.
 RELATIONS:
 - TYPE: Parent
-  VALUE: SRD-036
-- TYPE: Parent
   VALUE: SRD-061
 - TYPE: Parent
   VALUE: SRD-062
@@ -89,7 +87,7 @@ RELATIONS:
 UID: QST-005
 STATUS: Open
 TITLE: Which P6 edition and interfaces?
-STATEMENT: Which edition of P6 is in use, and which of its interfaces (web services, file exchange) may the Service call?
+STATEMENT: Which edition of P6 is in use, and which of its interfaces (web services, file exchange) may the Service call? Ownership of dates and calendars is decided: P6 owns them.
 RELATIONS:
 - TYPE: Parent
   VALUE: SRD-058
@@ -119,7 +117,7 @@ RELATIONS:
 UID: QST-007
 STATUS: Open
 TITLE: Offline conflict rules
-STATEMENT: What is the conflict rule for each kind of object changed both on a device and on the server?
+STATEMENT: What is the conflict rule for each kind of object changed both on a device and on the server? For online edits the decision is to merge and inform (SRD-019); should offline conflicts follow the same rule?
 RELATIONS:
 - TYPE: Parent
   VALUE: SRD-007
@@ -257,9 +255,10 @@ RELATIONS:
 
 [QUESTION]
 UID: QST-019
-STATUS: Open
+STATUS: Answered
 TITLE: Reconcile detailed schedules with P6
 STATEMENT: How do detailed schedules created in the Service relate to P6 as the schedule master?
+ANSWER: P6 owns all dates and calendars; detailed schedules are made in P6 and SRD-210 is Obsolete (decision of the project owner, 2026-12-03).
 RELATIONS:
 - TYPE: Parent
   VALUE: SRD-210
@@ -315,7 +314,7 @@ RELATIONS:
 UID: QST-025
 STATUS: Open
 TITLE: What are the main objects?
-STATEMENT: Which objects count as main objects for import, export and the programming interface?
+STATEMENT: Which objects count as main objects for import, export and the programming interface, and which operations (read, create, change, delete) does the programming interface offer per object?
 RELATIONS:
 - TYPE: Parent
   VALUE: SRD-073
@@ -325,8 +324,6 @@ RELATIONS:
   VALUE: SRD-075
 - TYPE: Parent
   VALUE: SRD-078
-- TYPE: Parent
-  VALUE: SRD-079
 
 [QUESTION]
 UID: QST-026
@@ -356,6 +353,8 @@ RELATIONS:
   VALUE: SRD-271
 - TYPE: Parent
   VALUE: SRD-243
+- TYPE: Parent
+  VALUE: SRD-296
 
 [QUESTION]
 UID: QST-029
@@ -382,6 +381,8 @@ RELATIONS:
   VALUE: SRD-260
 - TYPE: Parent
   VALUE: SRD-288
+- TYPE: Parent
+  VALUE: SRD-272
 
 [ASSUMPTION]
 UID: ASM-002
@@ -414,16 +415,16 @@ RELATIONS:
 UID: ASM-005
 STATUS: Open
 TITLE: One customer per installation
-STATEMENT: Each installation of the Service serves exactly one customer.
+STATEMENT: Each installation of the Service serves exactly one Owner.
 RELATIONS:
 - TYPE: Parent
   VALUE: SRD-049
 
 [ASSUMPTION]
 UID: ASM-006
-STATUS: Open
+STATUS: Confirmed
 TITLE: Job equals Work Package in the field
-STATEMENT: The source uses job for a Work Package or Activity as executed in the field.
+STATEMENT: A Job is a Work Package as executed in the field (decision of the project owner, 2026-12-03).
 RELATIONS:
 - TYPE: Parent
   VALUE: SRD-034
@@ -431,3 +432,364 @@ RELATIONS:
   VALUE: SRD-035
 - TYPE: Parent
   VALUE: SRD-258
+
+[QUESTION]
+UID: QST-031
+STATUS: Answered
+TITLE: Who owns dates and calendars?
+STATEMENT: Which system owns Activity dates and calendars, and may the Service send dates to P6?
+ANSWER: P6 owns calendars and dates completely. The Service sends no dates to P6.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-058
+- TYPE: Parent
+  VALUE: SRD-059
+- TYPE: Parent
+  VALUE: SRD-060
+- TYPE: Parent
+  VALUE: SRD-092
+- TYPE: Parent
+  VALUE: SRD-212
+
+[QUESTION]
+UID: QST-032
+STATUS: Answered
+TITLE: How do Contractors sign in?
+STATEMENT: Do Contractor Users sign in through the corporate identity provider or through a separate login?
+ANSWER: Through a separate login of the Service. Contractors shall not use the corporate identity provider if possible.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-018
+- TYPE: Parent
+  VALUE: SRD-040
+- TYPE: Parent
+  VALUE: SRD-338
+
+[QUESTION]
+UID: QST-033
+STATUS: Answered
+TITLE: Concurrent edits
+STATEMENT: When two Users change the same object at the same time, are the changes rejected or merged?
+ANSWER: Merge the changes and inform the Users.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-019
+
+[QUESTION]
+UID: QST-034
+STATUS: Answered
+TITLE: Is routine maintenance an Event?
+STATEMENT: Is routine maintenance held as an Event or in another way?
+ANSWER: Routine maintenance is an Event.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-104
+- TYPE: Parent
+  VALUE: SRD-220
+
+[QUESTION]
+UID: QST-035
+STATUS: Answered
+TITLE: What is a Job?
+STATEMENT: Is a Job a Work Package or an Activity?
+ANSWER: A Job is a Work Package.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-034
+- TYPE: Parent
+  VALUE: SRD-035
+- TYPE: Parent
+  VALUE: SRD-258
+
+[QUESTION]
+UID: QST-036
+STATUS: Answered
+TITLE: Running inside SAP and SAP interface
+STATEMENT: Shall the Service run inside the SAP landscape (AD-03), and how does it connect to SAP?
+ANSWER: No: AD-03 is Obsolete. The Service connects to SAP only through its REST APIs.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-337
+
+[ASSUMPTION]
+UID: ASM-007
+STATUS: Open
+TITLE: Meaning of SAP HANA REST API
+STATEMENT: SAP HANA REST API in the decision means the OData and REST service APIs of SAP S/4HANA, not direct access to the HANA database.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-337
+
+[QUESTION]
+UID: QST-037
+STATUS: Open
+TITLE: Same field changed twice
+STATEMENT: When two Users change the same field of an object at the same time, which value does the merge keep?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-019
+
+[QUESTION]
+UID: QST-038
+STATUS: Open
+TITLE: Rules of the own login
+STATEMENT: Which password, lockout and reset rules apply to the login of the Service?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-338
+
+[QUESTION]
+UID: QST-039
+STATUS: Open
+TITLE: Subscribable objects
+STATEMENT: Which objects can a User subscribe to?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-022
+
+[QUESTION]
+UID: QST-040
+STATUS: Open
+TITLE: Control-room displays
+STATEMENT: Which display size and viewing distance must control-room views support, and how is an unattended display authenticated?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-013
+- TYPE: Parent
+  VALUE: SRD-014
+
+[QUESTION]
+UID: QST-041
+STATUS: Open
+TITLE: Drawing file formats
+STATEMENT: In which file formats are drawings and P&IDs held?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-031
+
+[QUESTION]
+UID: QST-042
+STATUS: Open
+TITLE: Encryption at rest
+STATEMENT: Is encryption at rest provided by the disk, the database or the Service, and who manages the keys?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-047
+
+[QUESTION]
+UID: QST-043
+STATUS: Open
+TITLE: Deployment platform
+STATEMENT: Which operating system, container engine and processor architecture are supported, and is the Docker image one per installation or one per component?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-331
+- TYPE: Parent
+  VALUE: SRD-332
+- TYPE: Parent
+  VALUE: SRD-333
+
+[QUESTION]
+UID: QST-044
+STATUS: Open
+TITLE: Plant structure changed in SAP
+STATEMENT: What happens to a User extension of the plant structure when SAP removes or moves the node it belongs to?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-084
+
+[QUESTION]
+UID: QST-045
+STATUS: Open
+TITLE: Source of unit rates
+STATEMENT: Are labour and unit rates taken from SAP or kept in the Service?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-094
+- TYPE: Parent
+  VALUE: SRD-057
+
+[QUESTION]
+UID: QST-046
+STATUS: Open
+TITLE: Content of the predefined phase model
+STATEMENT: Which phases, gates and Workflows does the predefined phase model contain?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-318
+
+[QUESTION]
+UID: QST-047
+STATUS: Open
+TITLE: Test installation host
+STATEMENT: Does the test and training installation run on the same machine as the productive installation or on a separate one?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-321
+
+[QUESTION]
+UID: QST-048
+STATUS: Open
+TITLE: Isolation system and ownership
+STATEMENT: Which lock-out or operations log system is connected, and which side owns the isolation status?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-067
+
+[QUESTION]
+UID: QST-049
+STATUS: Open
+TITLE: Offline functions
+STATEMENT: Which field functions must work offline: task list, documents, forms, signing, photos, messages, ready-to-start display? What happens to unsent changes after an update of the Service?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-007
+- TYPE: Parent
+  VALUE: SRD-342
+- TYPE: Parent
+  VALUE: SRD-037
+
+[ASSUMPTION]
+UID: ASM-008
+STATUS: Open
+TITLE: Gates block
+STATEMENT: A gate blocks the transition of an Event to the next phase until its criteria are met. The source names gates without stating their effect.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-363
+
+[QUESTION]
+UID: QST-050
+STATUS: Open
+TITLE: Resource capacity
+STATEMENT: Where does the available capacity per trade come from?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-101
+
+[QUESTION]
+UID: QST-051
+STATUS: Open
+TITLE: Basis of scope proposals
+STATEMENT: On what basis does the Service propose Scope Items: recurrence on the same equipment, due intervals, or other rules?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-118
+
+[QUESTION]
+UID: QST-052
+STATUS: Open
+TITLE: Standard reports
+STATEMENT: Which standard reports are required for the preparation phase?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-249
+
+[QUESTION]
+UID: QST-053
+STATUS: Open
+TITLE: Cost forecast method
+STATEMENT: Which method calculates the forecast of the final cost?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-166
+
+[QUESTION]
+UID: QST-054
+STATUS: Open
+TITLE: Result of duration simulation
+STATEMENT: What does the duration simulation report, for example which percentiles of the finish date?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-206
+
+[QUESTION]
+UID: QST-055
+STATUS: Open
+TITLE: Isolation and Permit states
+STATEMENT: Which states do an Isolation and a Permit pass through, and who may change them?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-377
+- TYPE: Parent
+  VALUE: SRD-227
+- TYPE: Parent
+  VALUE: SRD-228
+
+[QUESTION]
+UID: QST-056
+STATUS: Open
+TITLE: Electronic signatures
+STATEMENT: Which signature method (hand-drawn or confirmation after sign-in) and legal level are required, can forms be signed offline, and can persons who are not Users sign?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-265
+- TYPE: Parent
+  VALUE: SRD-275
+
+[QUESTION]
+UID: QST-057
+STATUS: Open
+TITLE: Welding and fabrication lists
+STATEMENT: What do line inspection summary lists and fabrication records contain?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-278
+- TYPE: Parent
+  VALUE: SRD-279
+
+[QUESTION]
+UID: QST-058
+STATUS: Open
+TITLE: Start-up readiness criteria
+STATEMENT: Which criteria decide that a Unit is ready for start-up?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-285
+
+[QUESTION]
+UID: QST-059
+STATUS: Open
+TITLE: Records required for closure
+STATEMENT: Which open records prevent the closure of an Event?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-286
+
+[QUESTION]
+UID: QST-060
+STATUS: Open
+TITLE: Close-out content
+STATEMENT: What does the close-out report contain, and which questions does the post-event review ask?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-302
+- TYPE: Parent
+  VALUE: SRD-303
+
+[QUESTION]
+UID: QST-061
+STATUS: Open
+TITLE: Retention period
+STATEMENT: How long must the data of closed Events stay readable?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-304
+
+[QUESTION]
+UID: QST-062
+STATUS: Open
+TITLE: Forecast confidence
+STATEMENT: What finish-date confidence level does the progress forecast report?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-315
+
+[QUESTION]
+UID: QST-063
+STATUS: Open
+TITLE: Schedule optimisation objective
+STATEMENT: What does schedule optimisation improve: duration, resource peaks or cost?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-314

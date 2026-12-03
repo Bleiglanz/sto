@@ -63,7 +63,7 @@ UID: SYS-005
 STATUS: Draft
 KIND: Interface
 TITLE: Exchange with SAP, P6 and plant systems
-STATEMENT: The Service shall exchange data with SAP, P6 and the other systems of the plant.
+STATEMENT: The Service shall exchange data with SAP, P6, other plant systems and external tools.
 SOURCE: docs/ideas/sto-suite-requirements.tex: section Connectors and data exchange (CN)
 
 [REQUIREMENT]
@@ -201,5 +201,13 @@ KIND: Constraint
 TITLE: Technology and sizing constraints
 STATEMENT: The Service shall be built and operated within the technology and sizing decisions of the project.
 SOURCE: docs/ideas/sto-suite-requirements.tex: section Implementation constraints (IM)
+
+[REQUIREMENT]
+UID: SYS-023
+STATUS: Draft
+KIND: Functional
+TITLE: Administrable operation
+STATEMENT: The Service shall be administrable and operable by the Owner without changes to its code.
+SOURCE: requirements review 2026-12-03
 
 [[/SECTION]]
