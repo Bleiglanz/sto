@@ -1,0 +1,368 @@
+[DOCUMENT]
+TITLE: Software Requirements: Control, learning and optimisation
+UID: DOC-CONTROL
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6) and revised after the
+requirements review of 2026-12-03. The source identifier of each item is
+given in SOURCE. No priority or acceptance criterion is agreed yet.
+<<<
+
+[[SECTION]]
+TITLE: Reporting, dashboards and indicators
+
+[REQUIREMENT]
+UID: SRD-288
+STATUS: Draft
+KIND: Functional
+TITLE: Real-time dashboards
+STATEMENT: The Service shall update Dashboards without manual action.
+RATIONALE: htmx can refresh parts of a page at intervals or on server events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-289
+STATUS: Draft
+KIND: Functional
+TITLE: Configurable dashboards
+STATEMENT: The Service shall allow a User to configure the layout of the User's own Dashboard.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-290
+STATUS: Draft
+KIND: Functional
+TITLE: Early warnings
+STATEMENT: The Service shall highlight on Dashboards each Indicator value that exceeds the threshold an Administrator configured for that Indicator.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-291
+STATUS: Draft
+KIND: Functional
+TITLE: Multi-event overview
+STATEMENT: The Service shall show selected Indicators for several selected Events in one view.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-292
+STATUS: Obsolete
+KIND: Functional
+TITLE: Mobile dashboards
+STATEMENT: The Service shall show Dashboards and reports on mobile devices.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-006.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-293
+STATUS: Draft
+KIND: Functional
+TITLE: Indicator definition
+STATEMENT: The Service shall allow an Administrator to define Indicators of the Owner.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-03, SH-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-294
+STATUS: Draft
+KIND: Functional
+TITLE: Progress curve with forecast
+STATEMENT: The Service shall show baseline, actual and forecast progress in one curve.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-04, SH-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-295
+STATUS: Draft
+KIND: Functional
+TITLE: Progress views
+STATEMENT: The Service shall list the Activities of an Event grouped into finished, finishing later than the baseline, and not started.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-296
+STATUS: Draft
+KIND: Functional
+TITLE: Resource performance
+STATEMENT: The Service shall report performance by trade and by Contractor.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-297
+STATUS: Draft
+KIND: Functional
+TITLE: Report design
+STATEMENT: The Service shall allow an Administrator to design report layouts of the Owner.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-298
+STATUS: Draft
+KIND: Functional
+TITLE: Scheduled reports
+STATEMENT: The Service shall produce reports on a configured schedule.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-299
+STATUS: Draft
+KIND: Functional
+TITLE: Reports on request
+STATEMENT: The Service shall produce a report when a User requests it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-300
+STATUS: Obsolete
+KIND: Functional
+TITLE: Automated reports
+STATEMENT: The Service shall generate standard reports without manual compilation.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-249.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[REQUIREMENT]
+UID: SRD-301
+STATUS: Draft
+KIND: Interface
+TITLE: Report export to spreadsheet
+STATEMENT: The Service shall export each report as an XLSX file.
+SOURCE: docs/ideas/sto-suite-requirements.tex: RP-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-018
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Close-out, lessons learned and benchmarking
+
+[REQUIREMENT]
+UID: SRD-302
+STATUS: Draft
+KIND: Functional
+TITLE: Close-out report
+STATEMENT: The Service shall produce a close-out report from the data of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-303
+STATUS: Draft
+KIND: Functional
+TITLE: Post-event review
+STATEMENT: The Service shall record a post-event review with the configured questions and their answers.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-304
+STATUS: Draft
+KIND: Functional
+TITLE: Archive
+STATEMENT: The Service shall keep all data of a closed Event readable for the configured retention period.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-09, CO-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-305
+STATUS: Draft
+KIND: Functional
+TITLE: Lessons learned
+STATEMENT: The Service shall record lessons learned per Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-306
+STATUS: Draft
+KIND: Functional
+TITLE: Lessons into actions
+STATEMENT: The Service shall convert a lesson learned into an action item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-307
+STATUS: Obsolete
+KIND: Functional
+TITLE: Knowledge retention
+STATEMENT: The Service shall keep plant and job data of an Event for use in later Events.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-304.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-308
+STATUS: Draft
+KIND: Functional
+TITLE: Feedback to estimates
+STATEMENT: The Service shall allow a Planner to update Norms and estimates from the actual results of completed Events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-309
+STATUS: Draft
+KIND: Functional
+TITLE: Internal benchmarking
+STATEMENT: The Service shall show selected Indicators of several closed Events side by side.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-310
+STATUS: Draft
+KIND: Functional
+TITLE: External benchmarking
+STATEMENT: The Service shall compare the results of an Event with external reference data.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[REQUIREMENT]
+UID: SRD-311
+STATUS: Obsolete
+KIND: Functional
+TITLE: Post-event analysis
+STATEMENT: The Service shall make the execution data of completed Events available for analysis.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-077.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CO-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-019
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Assistance and optimisation
+
+[REQUIREMENT]
+UID: SRD-312
+STATUS: Draft
+KIND: Functional
+TITLE: Guided event set-up
+STATEMENT: The Service shall propose default settings for a new Event from the parameters of the Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AI-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-020
+
+[REQUIREMENT]
+UID: SRD-313
+STATUS: Draft
+KIND: Functional
+TITLE: Handover summaries
+STATEMENT: The Service shall propose a text summary of the shift handover report for the Supervisor to accept or change.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AI-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-020
+
+[REQUIREMENT]
+UID: SRD-314
+STATUS: Draft
+KIND: Functional
+TITLE: Schedule optimisation
+STATEMENT: The Service shall propose changes of Activity dates that improve the schedule against the configured objective, for transfer to P6 after acceptance under SRD-317.
+RATIONALE: Results are applied in P6.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AI-04, SH-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-020
+
+[REQUIREMENT]
+UID: SRD-315
+STATUS: Draft
+KIND: Functional
+TITLE: Progress forecasting
+STATEMENT: The Service shall forecast the finish date of an Event with a confidence interval.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AI-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-020
+
+[REQUIREMENT]
+UID: SRD-316
+STATUS: Obsolete
+KIND: Functional
+TITLE: Process benchmarking
+STATEMENT: The Service shall analyse work-process data to benchmark performance.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-309.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AI-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-020
+
+[REQUIREMENT]
+UID: SRD-317
+STATUS: Draft
+KIND: Functional
+TITLE: Human decision
+STATEMENT: The Service shall apply an automated proposal only after a User has accepted or changed it.
+RATIONALE: A rejected proposal is never applied.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AI-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-020
+
+[[/SECTION]]

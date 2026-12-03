@@ -1,0 +1,1972 @@
+[DOCUMENT]
+TITLE: Software Requirements: Event preparation
+UID: DOC-PREPARATION
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6) and revised after the
+requirements review of 2026-12-03. The source identifier of each item is
+given in SOURCE. No priority or acceptance criterion is agreed yet.
+Not converted: SH-01 (not applicable: P6 is the scheduler).
+<<<
+
+[[SECTION]]
+TITLE: Event set-up and long-range planning
+
+[REQUIREMENT]
+UID: SRD-099
+STATUS: Draft
+KIND: Functional
+TITLE: Event definition
+STATEMENT: The Service shall allow a User to define an Event with its start and end dates, Units, a complexity class from a configurable list, milestones and Scope Freeze.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-100
+STATUS: Draft
+KIND: Functional
+TITLE: Event portfolio
+STATEMENT: The Service shall show all Events with an end date in the future on one timeline with their Units and dates.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-02, EV-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-101
+STATUS: Draft
+KIND: Functional
+TITLE: Resource check across Events
+STATEMENT: The Service shall show per trade and per week the summed planned hours of all future Events against the available capacity of that trade.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-102
+STATUS: Obsolete
+KIND: Functional
+TITLE: Long-range plan
+STATEMENT: The Service shall hold a plan of future Events covering several years.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-100.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-103
+STATUS: Draft
+KIND: Functional
+TITLE: Emergency outages
+STATEMENT: The Service shall allow a User to set up an unplanned Event with a reduced process.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-104
+STATUS: Draft
+KIND: Functional
+TITLE: Small shutdowns and routine work
+STATEMENT: The Service shall allow a User to set the type of an Event to shutdown, turnaround, outage, small shutdown or routine maintenance.
+RATIONALE: Routine maintenance is held as an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-12; decision of the project owner, 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-105
+STATUS: Draft
+KIND: Functional
+TITLE: Capital project work
+STATEMENT: The Service shall allow a User to mark each Scope Item of an Event as maintenance work or capital project work.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-106
+STATUS: Draft
+KIND: Functional
+TITLE: Phase and gate model
+STATEMENT: The Service shall provide a configurable model of phases, gates and workflows for Events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-107
+STATUS: Draft
+KIND: Functional
+TITLE: Work-process deployment
+STATEMENT: The Service shall allow a User to assign each process step of the phase model, with its deliverables and job aids, to a named person.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-108
+STATUS: Draft
+KIND: Functional
+TITLE: Scalable process
+STATEMENT: The Service shall allow a User to select per Event which phases, gates and process steps of the phase model apply.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-109
+STATUS: Draft
+KIND: Functional
+TITLE: Team organisation
+STATEMENT: The Service shall allow a User to assign each Event Position of an Event to a named person.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-110
+STATUS: Draft
+KIND: Functional
+TITLE: Action register
+STATEMENT: The Service shall keep the action items of an Event in one register with owner, due date and status.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-111
+STATUS: Draft
+KIND: Functional
+TITLE: Risk register
+STATEMENT: The Service shall hold a risk register per Event with mitigations and their status.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-112
+STATUS: Draft
+KIND: Functional
+TITLE: Risk catalogue
+STATEMENT: The Service shall allow a User to copy a risk from the risk catalogue into the risk register of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-113
+STATUS: Draft
+KIND: Functional
+TITLE: Readiness self-assessment
+STATEMENT: The Service shall allow a User to record a rating against each criterion of a configurable set of readiness criteria for an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-361
+STATUS: Draft
+KIND: Functional
+TITLE: Current phase
+STATEMENT: The Service shall hold each Event in exactly one phase of its phase model.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-04, requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-362
+STATUS: Draft
+KIND: Functional
+TITLE: Mandatory phases
+STATEMENT: The Service shall include the phases preparation, execution and close-out in every phase model.
+RATIONALE: Other requirements refer to these phases.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[REQUIREMENT]
+UID: SRD-363
+STATUS: Draft
+KIND: Functional
+TITLE: Gate check
+STATEMENT: If the gate criteria of the current phase of an Event are not all marked as met, then the Service shall prevent the Event from entering the next phase.
+SOURCE: docs/ideas/sto-suite-requirements.tex: EV-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-007
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Scope management
+
+[REQUIREMENT]
+UID: SRD-114
+STATUS: Draft
+KIND: Functional
+TITLE: Scope from SAP notifications
+STATEMENT: The Service shall create a Scope Item from an SAP maintenance notification selected by a User.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-115
+STATUS: Draft
+KIND: Functional
+TITLE: Scope request content
+STATEMENT: The Service shall record for each Scope Item a justification, supporting documents, a budget figure and a risk rating.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-116
+STATUS: Draft
+KIND: Functional
+TITLE: Scope list from templates or history
+STATEMENT: The Service shall create the scope list of an Event from a Template or from the scope list of a previous Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-117
+STATUS: Draft
+KIND: Functional
+TITLE: Field scoping
+STATEMENT: The Service shall allow a User to record a Scope Item with photos on a mobile device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-118
+STATUS: Draft
+KIND: Functional
+TITLE: Suggested scope
+STATEMENT: The Service shall propose Scope Items from the SAP history and from previous Events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-17, AI-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-119
+STATUS: Draft
+KIND: Functional
+TITLE: Scope documents
+STATEMENT: The Service shall allow a User to attach documents and drawings to a Scope Item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-18
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-120
+STATUS: Draft
+KIND: Functional
+TITLE: Single scope list
+STATEMENT: The Service shall hold exactly one scope list per Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-19
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-121
+STATUS: Draft
+KIND: Functional
+TITLE: Risk-based assessment
+STATEMENT: The Service shall calculate the risk rating of a Scope Item from the likelihood and consequence a User enters per category of a configurable risk matrix with at least the categories safety, environment and cost.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-122
+STATUS: Draft
+KIND: Functional
+TITLE: Scope challenge
+STATEMENT: The Service shall start the approval workflow of a Scope Item only after a challenge decision of accepted or changed is recorded for it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-123
+STATUS: Draft
+KIND: Functional
+TITLE: Approval workflow
+STATEMENT: The Service shall route each Scope Item through an approval workflow with configurable steps and approvers.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-124
+STATUS: Draft
+KIND: Functional
+TITLE: Early estimate
+STATEMENT: The Service shall record an early estimate of cost, hours and duration for each Scope Item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-125
+STATUS: Draft
+KIND: Functional
+TITLE: Budget control during scoping
+STATEMENT: The Service shall show the sum of the early estimates of all Scope Items of an Event that are not rejected against the budget of the Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-126
+STATUS: Draft
+KIND: Functional
+TITLE: Grouping
+STATEMENT: The Service shall link Scope Items as parent and child.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-127
+STATUS: Draft
+KIND: Functional
+TITLE: Merging
+STATEMENT: When a User merges Scope Items, the Service shall retain the details of each merged Scope Item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-128
+STATUS: Draft
+KIND: Functional
+TITLE: Scope freeze
+STATEMENT: If a User adds a Scope Item to an Event after the Scope Freeze of that Event, then the Service shall route the Scope Item through the late-work approval route instead of the approval workflow of SRD-123.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-129
+STATUS: Draft
+KIND: Functional
+TITLE: Late-work process
+STATEMENT: The Service shall allow an Administrator to configure the steps and approvers of the late-work approval route.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-130
+STATUS: Draft
+KIND: Functional
+TITLE: Scope change tracking
+STATEMENT: When the scope of an Event is changed after its Scope Freeze, the Service shall record the change with its change in estimated cost and in estimated duration.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-131
+STATUS: Draft
+KIND: Functional
+TITLE: Emergent work capture
+STATEMENT: The Service shall allow a User to record Emergent Work on a mobile device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-13, FX-19
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-132
+STATUS: Draft
+KIND: Functional
+TITLE: Emergent work approval
+STATEMENT: When Emergent Work is recorded, the Service shall create a Scope Item for it and route that Scope Item through the late-work approval route.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-13, FX-19
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-133
+STATUS: Draft
+KIND: Functional
+TITLE: Scope traceability
+STATEMENT: The Service shall report the history of each Scope Item and of the decisions on it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-134
+STATUS: Draft
+KIND: Functional
+TITLE: Hand-over to work preparation
+STATEMENT: When a Scope Item is approved, the Service shall create a Work Package that carries over the description, equipment, early estimate and attachments of the Scope Item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-364
+STATUS: Draft
+KIND: Functional
+TITLE: Scope from preventive maintenance
+STATEMENT: The Service shall create a Scope Item from an SAP preventive maintenance order selected by a User.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-365
+STATUS: Draft
+KIND: Functional
+TITLE: Scope from inspection
+STATEMENT: The Service shall create a Scope Item from an inspection finding recorded in the Service.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-366
+STATUS: Draft
+KIND: Functional
+TITLE: Manual scope entry
+STATEMENT: The Service shall allow a User to enter a Scope Item manually.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[REQUIREMENT]
+UID: SRD-367
+STATUS: Draft
+KIND: Functional
+TITLE: Scope from capital projects
+STATEMENT: The Service shall create a Scope Item from a project item read from a capital project system.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SC-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-008
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Work planning and work packages
+
+[REQUIREMENT]
+UID: SRD-135
+STATUS: Draft
+KIND: Functional
+TITLE: Work package
+STATEMENT: The Service shall create exactly one Work Package per approved Scope Item that has no child Scope Items.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-136
+STATUS: Draft
+KIND: Functional
+TITLE: Job cards
+STATEMENT: The Service shall allow a Planner to create for an Activity a Job Card with ordered steps.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-137
+STATUS: Draft
+KIND: Functional
+TITLE: Resource and crew estimate
+STATEMENT: The Service shall record per Activity the estimated hours, trades and crew size.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-138
+STATUS: Draft
+KIND: Functional
+TITLE: Bill of materials
+STATEMENT: The Service shall hold per Work Package a bill of materials whose items reference either an SAP material or a non-stock item description.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-06, MT-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-139
+STATUS: Draft
+KIND: Functional
+TITLE: Tools and support services
+STATEMENT: The Service shall record per Work Package the required tools, consumables and support services with quantity and required period.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-140
+STATUS: Draft
+KIND: Functional
+TITLE: Permit pre-planning
+STATEMENT: The Service shall record the Permit requirements of a Work Package.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-141
+STATUS: Draft
+KIND: Functional
+TITLE: Inspection hold points
+STATEMENT: The Service shall record the inspection hold points of a Work Package.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-142
+STATUS: Draft
+KIND: Functional
+TITLE: Attachments
+STATEMENT: The Service shall allow a User to attach drawings, photos and specifications to a Work Package.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-143
+STATUS: Draft
+KIND: Functional
+TITLE: Responsibility per activity
+STATEMENT: The Service shall allow a User to assign a responsible person or Event Position to each Activity.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-144
+STATUS: Draft
+KIND: Functional
+TITLE: Ad-hoc activities
+STATEMENT: The Service shall allow a Planner to add Activities that are not in a Template.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-145
+STATUS: Draft
+KIND: Functional
+TITLE: Pre-work
+STATEMENT: The Service shall allow a Planner to mark a Work Package as pre-work with a due date before the start of the Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-22
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-146
+STATUS: Obsolete
+KIND: Functional
+TITLE: Generation from templates
+STATEMENT: The Service shall generate Work Packages from Templates.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-150.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-147
+STATUS: Draft
+KIND: Functional
+TITLE: Template proposal
+STATEMENT: The Service shall propose Templates for a Work Package by equipment type and kind of job.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-148
+STATUS: Draft
+KIND: Functional
+TITLE: Feedback into templates
+STATEMENT: The Service shall allow a Planner to update a Template with feedback recorded during the execution of Work Packages generated from it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-17
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-149
+STATUS: Draft
+KIND: Functional
+TITLE: Standard work breakdown
+STATEMENT: The Service shall give each new Work Package and Activity a number and name according to the configured breakdown and naming scheme.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-18
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-150
+STATUS: Draft
+KIND: Functional
+TITLE: Automated planning
+STATEMENT: When a Planner creates a Work Package from a Template, the Service shall propose Activities, resources and materials from the Template and hours from the Norms for the Planner to accept or change.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-21, AI-03, PL-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-151
+STATUS: Obsolete
+KIND: Functional
+TITLE: Parallel multi-discipline input
+STATEMENT: The Service shall allow several disciplines to edit the same Work Package in parallel.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-019.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-152
+STATUS: Draft
+KIND: Functional
+TITLE: Package review
+STATEMENT: If a User sets a Work Package to released before a passed quality review is recorded for it, then the Service shall reject the status change.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-153
+STATUS: Draft
+KIND: Functional
+TITLE: Package status
+STATEMENT: The Service shall show the preparation status of each Work Package to the Users of the Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-154
+STATUS: Draft
+KIND: Functional
+TITLE: Package output
+STATEMENT: The Service shall produce a Work Package as one PDF document with a table of contents listing all its sections and attachments.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-14, IF-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-155
+STATUS: Draft
+KIND: Functional
+TITLE: Tender documents
+STATEMENT: The Service shall produce from a Work Package a tender document containing its Activities, quantities and attachments.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PL-20, CT-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[REQUIREMENT]
+UID: SRD-368
+STATUS: Draft
+KIND: Functional
+TITLE: Preparation status
+STATEMENT: The Service shall assign each Work Package exactly one preparation status from a configurable ordered list of statuses.
+RATIONALE: Prerequisite of SRD-152, SRD-153, SRD-173 and SRD-241.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-009
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Estimating, budget and cost control
+
+[REQUIREMENT]
+UID: SRD-156
+STATUS: Draft
+KIND: Functional
+TITLE: Budget stages
+STATEMENT: The Service shall record for each budget version its stage of rough order of magnitude, parameter-based estimate or definitive estimate.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-157
+STATUS: Draft
+KIND: Functional
+TITLE: Budget versions
+STATEMENT: The Service shall store versions of the budget of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-158
+STATUS: Draft
+KIND: Functional
+TITLE: Budget comparison
+STATEMENT: The Service shall compare two budget versions of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-159
+STATUS: Draft
+KIND: Functional
+TITLE: Cost breakdown structure
+STATEMENT: The Service shall structure the budget according to a cost breakdown structure Template.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-160
+STATUS: Draft
+KIND: Functional
+TITLE: Budget allocation
+STATEMENT: The Service shall allow a User to allocate the budget of an Event to the elements of its cost breakdown structure.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-161
+STATUS: Draft
+KIND: Functional
+TITLE: Estimate per work package
+STATEMENT: The Service shall calculate the cost of each Work Package as the hours from Norms multiplied by the labour rate of each trade plus the cost of its bill of materials.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-162
+STATUS: Draft
+KIND: Functional
+TITLE: Indirect costs
+STATEMENT: The Service shall calculate indirect costs from configured rates and show them separately from direct costs.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-163
+STATUS: Draft
+KIND: Functional
+TITLE: Earned value
+STATEMENT: The Service shall compare earned value, planned value and actual cost per Work Package and per Contractor.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-164
+STATUS: Draft
+KIND: Functional
+TITLE: Actual costs from SAP
+STATEMENT: The Service shall show the actual costs from SAP next to the estimate and the budget per Work Package and per cost breakdown element.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-165
+STATUS: Draft
+KIND: Functional
+TITLE: Daily cost and manpower report
+STATEMENT: While an Event is in its execution phase, the Service shall produce each day at a configured time a report of the cost incurred and the headcount on site.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-166
+STATUS: Draft
+KIND: Functional
+TITLE: Forecast at completion
+STATEMENT: When new cost or progress data arrives during an Event, the Service shall recalculate the forecast of the final cost.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-167
+STATUS: Draft
+KIND: Functional
+TITLE: Budget consumption
+STATEMENT: The Service shall show the actual cost from SAP of an Event as a percentage of its current budget.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-168
+STATUS: Draft
+KIND: Functional
+TITLE: Cost of field changes
+STATEMENT: When a scope change with a recorded estimated cost is approved, the Service shall add that cost to the forecast of the final cost.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-169
+STATUS: Draft
+KIND: Functional
+TITLE: Performance indices
+STATEMENT: The Service shall calculate the schedule performance index, the cost performance index and per milestone the difference in days between forecast and baseline date.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-170
+STATUS: Draft
+KIND: Functional
+TITLE: Time recording
+STATEMENT: The Service shall record working hours against Activities.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-16, FX-27
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-171
+STATUS: Draft
+KIND: Functional
+TITLE: Timesheet validation
+STATEMENT: If the hours recorded by a Contractor on an Activity exceed the earned hours of that Activity by more than a configured percentage, then the Service shall flag the Activity.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[REQUIREMENT]
+UID: SRD-172
+STATUS: Draft
+KIND: Functional
+TITLE: Cost benchmarking
+STATEMENT: The Service shall compare the cost per equipment type across Events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ES-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-010
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Contracting and tendering
+
+[REQUIREMENT]
+UID: SRD-173
+STATUS: Draft
+KIND: Functional
+TITLE: Request for quotation from work packages
+STATEMENT: When a Work Package reaches the configured status, the Service shall allow a User to create a Request for Quotation from it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-174
+STATUS: Draft
+KIND: Functional
+TITLE: Standard bid format
+STATEMENT: The Service shall allow a User to define per Request for Quotation the price and hour items that a Bid must contain.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-175
+STATUS: Draft
+KIND: Functional
+TITLE: Multi-contractor request
+STATEMENT: The Service shall make one Request for Quotation available to several Contractors through their Contractor access.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-176
+STATUS: Draft
+KIND: Functional
+TITLE: Bid comparison
+STATEMENT: The Service shall compare Bids by price and hours.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-177
+STATUS: Draft
+KIND: Functional
+TITLE: Award to plan
+STATEMENT: When a Bid is awarded, the Service shall take over its prices and hours into the Work Packages.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-178
+STATUS: Draft
+KIND: Functional
+TITLE: Request revisions
+STATEMENT: The Service shall keep the revisions of a Request for Quotation.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-179
+STATUS: Draft
+KIND: Functional
+TITLE: Revision changes
+STATEMENT: The Service shall highlight the changes between two revisions of a Request for Quotation.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-180
+STATUS: Draft
+KIND: Functional
+TITLE: Contract management
+STATEMENT: The Service shall record per Contractor its contracts with their committed value.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-181
+STATUS: Draft
+KIND: Functional
+TITLE: Contractor certificates
+STATEMENT: The Service shall record per Contractor its certificates with their expiry dates.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-182
+STATUS: Draft
+KIND: Functional
+TITLE: Contracting strategy
+STATEMENT: The Service shall record the contracting and procurement strategy of an Event with its status.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-183
+STATUS: Draft
+KIND: Functional
+TITLE: Qualification records
+STATEMENT: The Service shall record the qualifications of each Worker with qualification type and expiry date.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-184
+STATUS: Draft
+KIND: Functional
+TITLE: Qualification check
+STATEMENT: If a Worker assigned to a Job lacks a valid qualification required by that Job, then the Service shall warn the assigning User.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-369
+STATUS: Draft
+KIND: Functional
+TITLE: Award
+STATEMENT: The Service shall allow a User to award a Request for Quotation to one Bid.
+RATIONALE: Prerequisite of SRD-177.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-370
+STATUS: Draft
+KIND: Functional
+TITLE: Contractor work areas
+STATEMENT: The Service shall record per Event the work Areas assigned to each Contractor.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-371
+STATUS: Draft
+KIND: Functional
+TITLE: Contractor site access
+STATEMENT: The Service shall record per Contractor its site-access authorisations.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-372
+STATUS: Draft
+KIND: Functional
+TITLE: Contractor performance
+STATEMENT: The Service shall record a performance rating per Contractor and Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[REQUIREMENT]
+UID: SRD-373
+STATUS: Draft
+KIND: Functional
+TITLE: Required qualifications
+STATEMENT: The Service shall record the required qualifications per Activity.
+RATIONALE: Prerequisite of SRD-184.
+SOURCE: docs/ideas/sto-suite-requirements.tex: CT-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-011
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Materials and logistics
+
+[REQUIREMENT]
+UID: SRD-185
+STATUS: Draft
+KIND: Functional
+TITLE: Material request approval
+STATEMENT: The Service shall route each material request for approval.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-186
+STATUS: Draft
+KIND: Functional
+TITLE: Catalogue ordering
+STATEMENT: The Service shall let a User select materials from the SAP material masters.
+RATIONALE: Avoids free-text ordering.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-187
+STATUS: Draft
+KIND: Functional
+TITLE: Purchasing from planning
+STATEMENT: The Service shall allow a Planner to raise a purchase requisition in SAP for a bill-of-materials item of a Work Package.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-188
+STATUS: Draft
+KIND: Functional
+TITLE: Long-lead items
+STATEMENT: The Service shall flag a bill-of-materials item as long-lead if its delivery lead time exceeds a configured number of days.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-189
+STATUS: Draft
+KIND: Functional
+TITLE: Expediting
+STATEMENT: The Service shall record expediting actions with due date, owner and status per long-lead item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-190
+STATUS: Draft
+KIND: Functional
+TITLE: Non-stock items
+STATEMENT: The Service shall show non-stock items with their delivery status.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-191
+STATUS: Draft
+KIND: Functional
+TITLE: Staging and kitting
+STATEMENT: The Service shall record per Work Package the storage location of its materials and a kit status from a configurable list.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-192
+STATUS: Draft
+KIND: Functional
+TITLE: Custody tracking
+STATEMENT: The Service shall record for each bill-of-materials item the dates on which it was ordered, received, issued and installed.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-193
+STATUS: Draft
+KIND: Functional
+TITLE: Material certificates
+STATEMENT: The Service shall store material certificates linked to the material.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-194
+STATUS: Draft
+KIND: Functional
+TITLE: Event stock
+STATEMENT: The Service shall list the stock held for an Event with quantities and inspection due dates.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-195
+STATUS: Draft
+KIND: Functional
+TITLE: Surplus and returns
+STATEMENT: The Service shall record the return or write-off of unused material.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-196
+STATUS: Draft
+KIND: Functional
+TITLE: Material readiness
+STATEMENT: The Service shall show for each Work Package in the lookahead whether all its bill-of-materials items are available.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-08, PP-07, FX-22
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-197
+STATUS: Draft
+KIND: Functional
+TITLE: Material views
+STATEMENT: The Service shall filter materials by Contractor, Event phase and material type.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-198
+STATUS: Draft
+KIND: Functional
+TITLE: Tools and consumables
+STATEMENT: The Service shall apply the material request, ordering and kitting functions to tools and consumables.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-199
+STATUS: Draft
+KIND: Functional
+TITLE: Mobile equipment
+STATEMENT: The Service shall record per mobile equipment item its planned and actual periods of use per Activity.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-200
+STATUS: Draft
+KIND: Functional
+TITLE: Location of parts and equipment
+STATEMENT: The Service shall record and show the storage location or work Area of each material and equipment item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[REQUIREMENT]
+UID: SRD-374
+STATUS: Draft
+KIND: Functional
+TITLE: Material request
+STATEMENT: The Service shall allow a Planner to create a material request from a bill-of-materials item.
+SOURCE: docs/ideas/sto-suite-requirements.tex: MT-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-012
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Scheduling
+
+[REQUIREMENT]
+UID: SRD-201
+STATUS: Draft
+KIND: Functional
+TITLE: Controlled access to the schedule
+STATEMENT: The Service shall restrict changes to the schedule in P6 to authorised Users and Contractors.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-202
+STATUS: Draft
+KIND: Functional
+TITLE: Critical path
+STATEMENT: The Service shall show the critical path calculated in P6.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-203
+STATUS: Draft
+KIND: Functional
+TITLE: Resource loading
+STATEMENT: The Service shall show resource loading by trade and Crew, including the result of resource levelling in P6.
+RATIONALE: Levelling is performed in P6.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-204
+STATUS: Draft
+KIND: Functional
+TITLE: Crew conflicts
+STATEMENT: If a Crew is assigned to overlapping Activities, then the Service shall flag the conflict.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-07, SH-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-205
+STATUS: Obsolete
+KIND: Functional
+TITLE: Conflict resolution proposal
+STATEMENT: When the Service detects a scheduling conflict, the Service shall propose a resolution.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-314.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-206
+STATUS: Draft
+KIND: Functional
+TITLE: Duration simulation
+STATEMENT: The Service shall simulate the duration of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-08, AI-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-207
+STATUS: Draft
+KIND: Functional
+TITLE: Dependencies
+STATEMENT: The Service shall show the logic links between Activities.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-208
+STATUS: Draft
+KIND: Functional
+TITLE: Area congestion
+STATEMENT: If the planned headcount in an Area in any shift exceeds the configured limit of that Area, then the Service shall flag the clash.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-17
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-209
+STATUS: Obsolete
+KIND: Functional
+TITLE: Calendar consistency with P6
+STATEMENT: The Service shall keep the calendars and shift patterns of each Contractor identical in the Service and in P6.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-092; P6 owns all calendars (decision of the project owner, 2026-12-03).
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-210
+STATUS: Obsolete
+KIND: Functional
+TITLE: Detailed schedules
+STATEMENT: The Service shall allow a User to create detailed schedules in the Service.
+RATIONALE: Obsolete by decision of the project owner, 2026-12-03: P6 owns all dates, so detailed schedules are made in P6.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-211
+STATUS: Draft
+KIND: Functional
+TITLE: Milestones and phases
+STATEMENT: The Service shall show the milestones of an Event with their dates from P6.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-212
+STATUS: Draft
+KIND: Functional
+TITLE: Baselines and scenarios
+STATEMENT: The Service shall show per Activity the difference in days between its current dates and the dates of a selected P6 baseline.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-213
+STATUS: Draft
+KIND: Functional
+TITLE: Schedule change log
+STATEMENT: The Service shall log every change to the schedule that it sends to or receives from P6.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-214
+STATUS: Draft
+KIND: Functional
+TITLE: Shift lookahead
+STATEMENT: The Service shall produce a lookahead of the Activities in the coming shifts for a configurable period.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-215
+STATUS: Obsolete
+KIND: Functional
+TITLE: Progress curves
+STATEMENT: The Service shall show planned and actual progress as S-curves.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-294.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-216
+STATUS: Obsolete
+KIND: Functional
+TITLE: Schedule indicators
+STATEMENT: The Service shall allow a User to configure schedule Indicators.
+RATIONALE: Obsolete after requirements review 2026-12-03: covered by SRD-293.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-375
+STATUS: Draft
+KIND: Functional
+TITLE: Permit window conflicts
+STATEMENT: If an Activity is scheduled outside the validity period of its Permit, then the Service shall flag the conflict.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[REQUIREMENT]
+UID: SRD-376
+STATUS: Draft
+KIND: Functional
+TITLE: Equipment conflicts
+STATEMENT: If a mobile equipment item is assigned to overlapping Activities, then the Service shall flag the conflict.
+SOURCE: docs/ideas/sto-suite-requirements.tex: SH-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-013
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Isolations, permits and safety
+
+[REQUIREMENT]
+UID: SRD-217
+STATUS: Draft
+KIND: Functional
+TITLE: Central isolation planning
+STATEMENT: The Service shall hold all Isolations of an Event in one isolation register.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-218
+STATUS: Draft
+KIND: Functional
+TITLE: Isolation conflicts
+STATEMENT: If an Activity is scheduled on equipment whose Isolation is not planned as installed during the Activity, then the Service shall flag the conflict.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-219
+STATUS: Draft
+KIND: Functional
+TITLE: Blind lists
+STATEMENT: The Service shall hold for each Blind its flange location, size, pressure rating, blind type and status.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-220
+STATUS: Draft
+KIND: Functional
+TITLE: Use outside Events
+STATEMENT: The Service shall allow a User to reuse the isolation lists and Blind Lists of a Unit in any Event of that Unit.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-03; decision of the project owner, 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-221
+STATUS: Draft
+KIND: Functional
+TITLE: Digital release
+STATEMENT: The Service shall allow an authorised User to release a Blind List, a phase of a Blind List or a single Blind.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-222
+STATUS: Draft
+KIND: Functional
+TITLE: Logic checks
+STATEMENT: If the relations between Blinds violate a defined logic rule, then the Service shall warn the User.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-223
+STATUS: Draft
+KIND: Functional
+TITLE: Isolation effort in the plan
+STATEMENT: The Service shall create for each planned Isolation an Activity with its hours and lead time in the Work Package that needs it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-224
+STATUS: Draft
+KIND: Functional
+TITLE: Isolation status on drawings
+STATEMENT: The Service shall show the isolation status as colour coding on P&IDs.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-225
+STATUS: Draft
+KIND: Functional
+TITLE: Blind status in the field
+STATEMENT: The Service shall allow a User to update the status of a Blind on a mobile device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-08, FX-20
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-226
+STATUS: Draft
+KIND: Functional
+TITLE: Label and tag layouts
+STATEMENT: The Service shall allow an Administrator to design label and tag layouts.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-227
+STATUS: Draft
+KIND: Functional
+TITLE: Checks on removal
+STATEMENT: If a User sets an Isolation to removed before all its defined commissioning checks are recorded as complete, then the Service shall reject the status change.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-21
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-228
+STATUS: Draft
+KIND: Functional
+TITLE: Permit to work
+STATEMENT: The Service shall allow a User to prepare and release Permits.
+RATIONALE: See SRD-066 for a connected permit system.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-229
+STATUS: Draft
+KIND: Functional
+TITLE: Permit configuration
+STATEMENT: The Service shall allow an Administrator to configure Permit workflows, layouts and authorisations.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-230
+STATUS: Draft
+KIND: Functional
+TITLE: Combined permits
+STATEMENT: The Service shall allow a User to assign Activities from several Work Packages to one Permit.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-231
+STATUS: Draft
+KIND: Functional
+TITLE: Permit printing
+STATEMENT: The Service shall print Permits in bulk.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-232
+STATUS: Draft
+KIND: Functional
+TITLE: Permit status board
+STATEMENT: The Service shall show the release and status of all Permits of an Event on one overview.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-233
+STATUS: Draft
+KIND: Functional
+TITLE: Gas test and confined space records
+STATEMENT: The Service shall attach gas test and confined space records to a Permit.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-23
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-234
+STATUS: Draft
+KIND: Functional
+TITLE: Management of change
+STATEMENT: The Service shall route each management of change case through a configurable Workflow.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-235
+STATUS: Draft
+KIND: Functional
+TITLE: Safety audits in the field
+STATEMENT: The Service shall allow a User to record safety audits and observations on a mobile device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-236
+STATUS: Draft
+KIND: Functional
+TITLE: Process safety
+STATEMENT: The Service shall record each process safety review of an Event with due date, status and findings, including the pre-start-up safety review.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-17
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-237
+STATUS: Draft
+KIND: Functional
+TITLE: Safety indicators
+STATEMENT: The Service shall show on the safety Dashboard the counts of incidents, near misses and safety observations per Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-18
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-238
+STATUS: Draft
+KIND: Functional
+TITLE: Safeguarding
+STATEMENT: The Service shall manage safeguarding measures.
+RATIONALE: Content to be defined.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-19
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-239
+STATUS: Draft
+KIND: Functional
+TITLE: Clearance and radiation protection data
+STATEMENT: The Service shall show clearance and radiation protection data with the Job.
+RATIONALE: Relevant for nuclear outages; candidate for removal.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-20
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-240
+STATUS: Draft
+KIND: Functional
+TITLE: Incident reporting
+STATEMENT: The Service shall record incidents and near misses with their follow-up actions.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-22
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-377
+STATUS: Draft
+KIND: Functional
+TITLE: Permit release needs Isolations
+STATEMENT: If a User releases a Permit whose required Isolations are not all confirmed installed, then the Service shall reject the release.
+RATIONALE: Safety gap found in review.
+SOURCE: requirements review 2026-12-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-378
+STATUS: Draft
+KIND: Functional
+TITLE: Label and tag printing
+STATEMENT: The Service shall print labels and tags from the configured layouts.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[REQUIREMENT]
+UID: SRD-379
+STATUS: Draft
+KIND: Functional
+TITLE: Change checklist
+STATEMENT: The Service shall require completion of the configured checklist before a management of change case is closed.
+SOURCE: docs/ideas/sto-suite-requirements.tex: HS-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-014
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Planning progress and readiness
+
+[REQUIREMENT]
+UID: SRD-241
+STATUS: Draft
+KIND: Functional
+TITLE: Planning progress
+STATEMENT: The Service shall report the share of Work Packages in each preparation status.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-242
+STATUS: Draft
+KIND: Functional
+TITLE: Preparation trend
+STATEMENT: The Service shall show per week the actual share of released Work Packages of an Event against the planned share entered for that week.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-243
+STATUS: Draft
+KIND: Functional
+TITLE: Planner productivity
+STATEMENT: The Service shall measure the planning output per Planner and per team.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-244
+STATUS: Draft
+KIND: Functional
+TITLE: Status queries
+STATEMENT: The Service shall allow a User to filter Work Packages by preparation status and material availability.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-245
+STATUS: Draft
+KIND: Functional
+TITLE: Readiness check before start
+STATEMENT: The Service shall check the completeness of the planning of an Event against defined criteria before the Event starts.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-246
+STATUS: Draft
+KIND: Functional
+TITLE: Readiness indicators
+STATEMENT: The Service shall record the value of each readiness Indicator of an Event per week.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-247
+STATUS: Draft
+KIND: Functional
+TITLE: Deliverable tracking
+STATEMENT: The Service shall show per phase and per assignee the completed and open deliverables of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-248
+STATUS: Draft
+KIND: Functional
+TITLE: External assurance
+STATEMENT: The Service shall compare the readiness data of an Event with reference data for external readiness reviews.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-249
+STATUS: Draft
+KIND: Functional
+TITLE: Planning-phase reports
+STATEMENT: The Service shall provide standard reports for the preparation phase.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-250
+STATUS: Draft
+KIND: Functional
+TITLE: Tender status
+STATEMENT: The Service shall show the status of each Request for Quotation.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[REQUIREMENT]
+UID: SRD-251
+STATUS: Draft
+KIND: Functional
+TITLE: Permit preparation status
+STATEMENT: The Service shall show the number of prepared Permits against the number of required Permits.
+SOURCE: docs/ideas/sto-suite-requirements.tex: PP-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-015
+
+[[/SECTION]]

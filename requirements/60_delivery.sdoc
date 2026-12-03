@@ -1,0 +1,78 @@
+[DOCUMENT]
+TITLE: Software Requirements: Onboarding
+UID: DOC-DELIVERY
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6) and revised after the
+requirements review of 2026-12-03. The source identifier of each item is
+given in SOURCE. No priority or acceptance criterion is agreed yet.
+Not converted: ON-01 to ON-08, ON-13 to ON-15, ON-17, ON-20 and LI-01 to LI-08. They are supplier or commercial obligations, not software behaviour. ON-09 is covered by SRD-050, SRD-097 and the form definition requirement.
+<<<
+
+[[SECTION]]
+TITLE: Onboarding
+
+[REQUIREMENT]
+UID: SRD-318
+STATUS: Draft
+KIND: Functional
+TITLE: Process template
+STATEMENT: The Service shall include a predefined phase model with gates and Workflows for Events, configurable under SRD-106.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ON-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-021
+
+[REQUIREMENT]
+UID: SRD-319
+STATUS: Draft
+KIND: Functional
+TITLE: Preloaded Norms
+STATEMENT: The Service shall include a starter set of estimating Norms per discipline.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ON-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-021
+
+[REQUIREMENT]
+UID: SRD-320
+STATUS: Draft
+KIND: Interface
+TITLE: Initial data load
+STATEMENT: The Service shall import historic Scope Items and Work Packages from spreadsheet files.
+RATIONALE: Import from SAP is covered by SRD-051.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ON-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-021
+
+[REQUIREMENT]
+UID: SRD-321
+STATUS: Draft
+KIND: Constraint
+TITLE: Test environment
+STATEMENT: The Service shall run as a test and training installation that shares no data with the productive installation.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ON-19
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-021
+
+[REQUIREMENT]
+UID: SRD-360
+STATUS: Draft
+KIND: Functional
+TITLE: Preloaded Templates
+STATEMENT: The Service shall include a starter set of job Templates.
+RATIONALE: The risk catalogue of ON-11 is covered by SRD-112.
+SOURCE: docs/ideas/sto-suite-requirements.tex: ON-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-021
+
+[[/SECTION]]
