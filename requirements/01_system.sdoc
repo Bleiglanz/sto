@@ -1,0 +1,40 @@
+[DOCUMENT]
+TITLE: System Requirements
+UID: DOC-SYS
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Top-level requirements: what the Service must achieve, independent of design.
+These are never implemented directly. They are satisfied when all their
+children in the Software Requirements are verified.
+
+The two items below are placeholders that every web application needs.
+Replace or extend them with the real product requirements.
+<<<
+
+[[SECTION]]
+TITLE: Operation
+
+[REQUIREMENT]
+UID: SYS-001
+STATUS: Approved
+KIND: Functional
+TITLE: Observable operational state
+STATEMENT: The Service shall expose its operational state to the Operator.
+RATIONALE: An Operator must be able to tell a running instance from a failed one without reading logs.
+SOURCE: docs/ideas/README.md
+
+[REQUIREMENT]
+UID: SYS-002
+STATUS: Approved
+KIND: Constraint
+TITLE: Configuration without rebuild
+STATEMENT: The Service shall take all deployment-specific settings from its environment.
+RATIONALE: The same build artefact must run in every environment.
+
+[[/SECTION]]

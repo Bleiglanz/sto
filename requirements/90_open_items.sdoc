@@ -1,0 +1,33 @@
+[DOCUMENT]
+TITLE: Assumptions and Open Questions
+UID: DOC-OPEN
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Things we believe but have not confirmed, and things we do not know yet.
+Each item links to the requirement it affects. A requirement with an Open
+question should stay in Draft.
+<<<
+
+[ASSUMPTION]
+UID: ASM-001
+STATUS: Open
+TITLE: Single instance
+STATEMENT: The Service runs as a single instance behind one reverse proxy.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-001
+
+[QUESTION]
+UID: QST-001
+STATUS: Open
+TITLE: What counts as a dependency for readiness?
+STATEMENT: Which external systems must be reachable before the Service reports ready?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-004

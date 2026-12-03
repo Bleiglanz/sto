@@ -1,0 +1,17 @@
+# Component dependency graph.
+#
+# This is the only place where dependencies are maintained by hand at scale.
+# Every leaf requirement names one component in its COMPONENT field. Inside a
+# milestone, requirements of a component are scheduled after the requirements
+# of the components it depends on. Requirement-level DEPENDS_ON is for the
+# exceptions only.
+#
+# "B depends_on A" means: B cannot be built or tested without A.
+
+[components.config]
+description = "Reads settings from the environment."
+depends_on = []
+
+[components.http]
+description = "Router, handlers, HTTP concerns."
+depends_on = ["config"]

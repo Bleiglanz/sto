@@ -1,0 +1,44 @@
+# Settings for tools/spec.py.
+# Everything stack-specific in the tooling is in the [source] and [tests]
+# tables. Change these (and strictdoc_config.py, and the build job in CI) to
+# move to another language.
+
+[spec]
+dir = "requirements"
+components = "design/components.toml"
+uid_pattern = '^[A-Z]{3,5}-\d{3,}$'
+# Weights for progress, by the EFFORT field.
+effort = { S = 1, M = 2, L = 4 }
+
+[source]
+# STACK-SPECIFIC
+globs = ["src/**/*.rs", "tests/**/*.rs"]
+# A line that starts a function, with the name as group 1.
+function = '^\s*(?:pub(?:\([a-z]+\))?\s+)?(?:async\s+)?fn\s+(\w+)'
+# An attribute line that marks the following function as a test.
+test_attribute = '#\[(?:\w+::)*test\b'
+
+[tests]
+# STACK-SPECIFIC: one line of test runner output; group 1 = test name
+# (the last path segment is matched against the function name), group 2 = result.
+result_line = '^test (\S+) \.\.\. (\w+)'
+passed = "ok"
+
+[lint]
+vague = [
+  "adequate", "appropriate", "as needed", "as required", "easy", "efficient",
+  "etc", "fast", "flexible", "if possible", "intuitive", "quickly", "robust",
+  "simple", "sufficient", "user-friendly", "where possible", "and/or",
+]
+# Capitalised words that are not glossary terms.
+ignore_capitalised = ["If", "When", "While", "Where", "The", "Given", "Then"]
+
+[branches]
+# Path prefixes each branch type may touch. "change/" is deliberately absent:
+# it may touch everything and needs a human review of the spec diff.
+"spec/" = ["requirements/", "docs/", "design/", "ROADMAP.md"]
+"impl/" = ["src/", "tests/", "Cargo.toml", "Cargo.lock", "design/", "docs/decisions/"]
+
+[commits]
+# A commit message starts with a known UID and a colon, or one of these.
+free_prefixes = ["spec:", "docs:", "chore:", "ci:", "tools:", "Merge ", "Revert "]

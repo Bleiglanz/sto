@@ -1,0 +1,10 @@
+#!/bin/sh
+# Local gate before pushing. Enable once per clone:  git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+if command -v strictdoc >/dev/null 2>&1; then
+  strictdoc export . --output-dir build/spec >/dev/null
+fi
+python3 tools/spec.py lint
+python3 tools/spec.py trace
+python3 tools/spec.py roadmap --check

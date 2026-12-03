@@ -1,0 +1,25 @@
+[DOCUMENT]
+TITLE: Glossary
+UID: DOC-GLOSSARY
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Every domain term used in a requirement is defined here exactly once.
+Requirements write these terms capitalised. ``tools/lint.py`` reports
+capitalised terms that are not defined.
+<<<
+
+[TERM]
+UID: TRM-001
+TITLE: Service
+STATEMENT: The deployable web application specified by this repository.
+
+[TERM]
+UID: TRM-002
+TITLE: Operator
+STATEMENT: The person or system that deploys and monitors the Service.

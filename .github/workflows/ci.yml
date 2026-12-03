@@ -1,0 +1,142 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  STRICTDOC_VERSION: "0.32.2" # pre-1.0: pin it, upgrade deliberately
+
+jobs:
+  spec:
+    name: Specification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # stale and impact need history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "strictdoc==${STRICTDOC_VERSION}"
+
+      - name: Parse, link check, export HTML
+        run: strictdoc export . --output-dir build/spec
+
+      - name: Requirement quality
+        run: python3 tools/spec.py lint
+
+      - name: Roadmap is up to date
+        run: python3 tools/spec.py roadmap --check
+
+      - name: Markers point at approved requirements
+        run: python3 tools/spec.py trace --orphans
+
+      - name: Tests older than their requirement (report only)
+        run: python3 tools/spec.py stale
+
+      - name: Branch rules and impact (pull requests)
+        if: github.event_name == 'pull_request'
+        env: # passed through env so that branch names are never interpreted by the shell
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          python3 tools/spec.py paths --base "origin/$BASE_REF" --branch "$HEAD_REF"
+          python3 tools/spec.py impact --base "origin/$BASE_REF" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rendered spec for reviewers
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-html
+          path: build/spec/html
+
+  # STACK-SPECIFIC: replace this job to change the language.
+  build:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests
+        run: |
+          mkdir -p build
+          set -o pipefail
+          cargo test 2>&1 | tee build/test-output.txt
+
+      - name: The branch's requirement is implemented and tested
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'impl/')
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          uid=$(printf '%s' "$HEAD_REF" | sed -E 's#^impl/([A-Z]+-[0-9]+).*#\1#')
+          python3 tools/spec.py trace --require "$uid"
+
+      - name: Progress
+        if: always()
+        run: python3 tools/spec.py progress --tests build/test-output.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: progress
+          path: build/progress.json
+
+  publish:
+    name: Publish spec (latest)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [spec, build]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: spec-html
+          path: site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  baseline:
+    name: Attach frozen spec to release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [spec, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: spec-html
+          path: spec-${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: progress
+          path: .
+      - env:
+          TAG: ${{ github.ref_name }}
+        run: zip -qr "spec-$TAG.zip" "spec-$TAG"
+      - name: Create release with the spec baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --title "$TAG" --generate-notes "spec-$TAG.zip" progress.json

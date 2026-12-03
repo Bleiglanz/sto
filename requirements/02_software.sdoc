@@ -1,0 +1,108 @@
+[DOCUMENT]
+TITLE: Software Requirements
+UID: DOC-SRD
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Leaf requirements: each one is implementable and verifiable on its own.
+Implementation sessions work on exactly these items, one UID per branch.
+
+Statements follow the EARS patterns (see ``.claude/rules/sdoc.md``).
+MILESTONE 0 is the walking skeleton: the thinnest path that builds, runs and
+is tested end to end.
+<<<
+
+[[SECTION]]
+TITLE: Walking skeleton
+
+[REQUIREMENT]
+UID: SRD-001
+STATUS: Approved
+KIND: Functional
+COMPONENT: http
+MILESTONE: 0
+PRIORITY: High
+EFFORT: S
+VERIFICATION: Test
+TITLE: Liveness endpoint
+STATEMENT: When the Service receives a GET request for the path /health, the Service shall respond with HTTP status 200.
+RATIONALE: Gives the Operator and any load balancer a cheap liveness probe.
+ACCEPTANCE: >>>
+Given a running Service
+When a client sends GET /health
+Then the response status is 200
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-001
+
+[REQUIREMENT]
+UID: SRD-002
+STATUS: Approved
+KIND: Functional
+COMPONENT: config
+MILESTONE: 0
+PRIORITY: High
+EFFORT: S
+VERIFICATION: Test
+TITLE: Listen address from environment
+STATEMENT: When the Service starts, the Service shall read its listen address from the environment variable BIND_ADDR.
+RATIONALE: Deployment decides the port and interface.
+ACCEPTANCE: >>>
+Given BIND_ADDR is set to 127.0.0.1:4000
+When the configuration is loaded
+Then the listen address is 127.0.0.1:4000
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-002
+
+[REQUIREMENT]
+UID: SRD-003
+STATUS: Approved
+KIND: Functional
+COMPONENT: config
+MILESTONE: 0
+PRIORITY: Medium
+EFFORT: S
+DEPENDS_ON: SRD-002
+VERIFICATION: Test
+TITLE: Default listen address
+STATEMENT: If the environment variable BIND_ADDR is not set, then the Service shall listen on 127.0.0.1:3000.
+RATIONALE: A developer can start the Service without any setup.
+ACCEPTANCE: >>>
+Given BIND_ADDR is not set
+When the configuration is loaded
+Then the listen address is 127.0.0.1:3000
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-002
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Not yet ready
+
+[REQUIREMENT]
+UID: SRD-004
+STATUS: Draft
+KIND: Functional
+COMPONENT: http
+MILESTONE: 1
+PRIORITY: Low
+EFFORT: M
+VERIFICATION: Test
+TITLE: Readiness endpoint
+STATEMENT: When the Service receives a GET request for the path /ready, the Service shall respond with HTTP status 200 only while all its dependencies are reachable.
+RATIONALE: Example of a Draft item. It stays out of the roadmap until QST-001 is answered and the status is Approved.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-001
+
+[[/SECTION]]
