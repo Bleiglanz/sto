@@ -15,3 +15,336 @@ requirements appear. Work top to bottom, one UID per `impl/` branch.
 ## Not ready (Draft)
 
 - SRD-004 Readiness endpoint
+- SRD-005 Web browser client
+- SRD-006 Mobile web interface
+- SRD-007 Offline capture
+- SRD-008 Offline preparation
+- SRD-009 Synchronisation
+- SRD-010 Offline conflict resolution
+- SRD-011 Offline pages from QR codes
+- SRD-012 Field and office parity
+- SRD-013 Control-room display
+- SRD-014 Unattended display mode
+- SRD-015 Role-based views
+- SRD-016 Stored view settings per Role
+- SRD-017 Personal start page
+- SRD-018 Contractor access
+- SRD-019 Concurrent editing
+- SRD-020 Localisation
+- SRD-021 Accessibility
+- SRD-022 Subscriptions
+- SRD-023 Change notifications
+- SRD-024 Deviation notifications
+- SRD-025 Notification channels
+- SRD-026 In-app guidance
+- SRD-027 Code scanning
+- SRD-028 Print output
+- SRD-029 Bulk printing
+- SRD-030 Gantt and grid view
+- SRD-031 Drawing viewer
+- SRD-032 Markup
+- SRD-033 Status on drawings
+- SRD-034 Visual plant navigation
+- SRD-035 Map view
+- SRD-036 Deployment in the SAP landscape
+- SRD-037 Central updates
+- SRD-038 Role-based access control
+- SRD-039 Roles per Event
+- SRD-040 Single sign-on
+- SRD-041 Multi-factor authentication
+- SRD-042 Enforced multi-factor authentication
+- SRD-043 User administration
+- SRD-044 Usage per User
+- SRD-045 Audit trail
+- SRD-046 Encryption in transit
+- SRD-047 Encryption at rest
+- SRD-048 Backup and restore
+- SRD-049 Data isolation
+- SRD-050 Workflow configuration
+- SRD-051 SAP maintenance objects, inbound
+- SRD-052 SAP write-back
+- SRD-053 Write-back mode
+- SRD-054 SAP materials and stock
+- SRD-055 SAP purchasing documents
+- SRD-056 Purchasing status from SAP
+- SRD-057 SAP cost objects
+- SRD-058 P6 outbound
+- SRD-059 P6 inbound
+- SRD-060 P6 as schedule master
+- SRD-061 IBM Maximo
+- SRD-062 Oracle asset management
+- SRD-063 IFS
+- SRD-064 Other maintenance systems
+- SRD-065 Microsoft Project files
+- SRD-066 Permit-to-work system
+- SRD-067 Isolation system
+- SRD-068 Document management system
+- SRD-069 Attendance and gate access
+- SRD-070 Capital project systems
+- SRD-071 Equipment data
+- SRD-072 Engineering data
+- SRD-073 Spreadsheet and CSV import
+- SRD-074 Spreadsheet and CSV export
+- SRD-075 Import templates
+- SRD-076 PDF export
+- SRD-077 Business intelligence access
+- SRD-078 Public programming interface
+- SRD-079 Interface versioning
+- SRD-080 Staged exchange with review
+- SRD-081 Configurable mapping
+- SRD-082 Legacy desktop databases
+- SRD-083 Plant structure from SAP
+- SRD-084 Plant structure extension
+- SRD-085 Material catalogue
+- SRD-086 Flange connection data
+- SRD-087 Media per equipment item
+- SRD-088 Job library
+- SRD-089 Estimating norms
+- SRD-090 Customer norms
+- SRD-091 Resource catalogue
+- SRD-092 Calendars and shift patterns
+- SRD-093 Isolation templates
+- SRD-094 Cost data
+- SRD-095 Welder register
+- SRD-096 Reuse of previous Events
+- SRD-097 Configurable lists and fields
+- SRD-098 Configurable data model
+- SRD-099 Event definition
+- SRD-100 Event portfolio
+- SRD-101 Resource check across Events
+- SRD-102 Long-range plan
+- SRD-103 Emergency outages
+- SRD-104 Small shutdowns and routine work
+- SRD-105 Capital project work
+- SRD-106 Phase and gate model
+- SRD-107 Work-process deployment
+- SRD-108 Scalable process
+- SRD-109 Team organisation
+- SRD-110 Action register
+- SRD-111 Risk register
+- SRD-112 Risk catalogue
+- SRD-113 Readiness self-assessment
+- SRD-114 Scope collection
+- SRD-115 Scope request content
+- SRD-116 Scope list from templates or history
+- SRD-117 Field scoping
+- SRD-118 Suggested scope
+- SRD-119 Scope documents
+- SRD-120 Single scope list
+- SRD-121 Risk-based assessment
+- SRD-122 Scope challenge
+- SRD-123 Approval workflow
+- SRD-124 Early estimate
+- SRD-125 Budget control during scoping
+- SRD-126 Grouping
+- SRD-127 Merging
+- SRD-128 Scope freeze
+- SRD-129 Late-work process
+- SRD-130 Scope change tracking
+- SRD-131 Emergent work capture
+- SRD-132 Emergent work approval
+- SRD-133 Scope traceability
+- SRD-134 Hand-over to work preparation
+- SRD-135 Work package
+- SRD-136 Job cards
+- SRD-137 Resource and crew estimate
+- SRD-138 Bill of materials
+- SRD-139 Tools and support services
+- SRD-140 Permit pre-planning
+- SRD-141 Inspection hold points
+- SRD-142 Attachments
+- SRD-143 Responsibility per activity
+- SRD-144 Ad-hoc activities
+- SRD-145 Pre-work
+- SRD-146 Generation from templates
+- SRD-147 Template proposal
+- SRD-148 Feedback into templates
+- SRD-149 Standard work breakdown
+- SRD-150 Automated planning
+- SRD-151 Parallel multi-discipline input
+- SRD-152 Package review
+- SRD-153 Package status
+- SRD-154 Package output
+- SRD-155 Tender documents
+- SRD-156 Budget stages
+- SRD-157 Budget versions
+- SRD-158 Budget comparison
+- SRD-159 Cost breakdown structure
+- SRD-160 Budget allocation
+- SRD-161 Estimate per work package
+- SRD-162 Indirect costs
+- SRD-163 Earned value
+- SRD-164 Actual costs from SAP
+- SRD-165 Daily cost and manpower report
+- SRD-166 Forecast at completion
+- SRD-167 Budget consumption
+- SRD-168 Cost of field changes
+- SRD-169 Performance indices
+- SRD-170 Time recording
+- SRD-171 Timesheet validation
+- SRD-172 Cost benchmarking
+- SRD-173 Request for quotation from work packages
+- SRD-174 Standard bid format
+- SRD-175 Multi-contractor request
+- SRD-176 Bid comparison
+- SRD-177 Award to plan
+- SRD-178 Request revisions
+- SRD-179 Revision changes
+- SRD-180 Contract management
+- SRD-181 Contractor management
+- SRD-182 Contracting strategy
+- SRD-183 Qualification records
+- SRD-184 Qualification check
+- SRD-185 Material request approval
+- SRD-186 Catalogue ordering
+- SRD-187 Purchasing from planning
+- SRD-188 Long-lead items
+- SRD-189 Expediting
+- SRD-190 Non-stock items
+- SRD-191 Staging and kitting
+- SRD-192 Custody tracking
+- SRD-193 Material certificates
+- SRD-194 Event stock
+- SRD-195 Surplus and returns
+- SRD-196 Material readiness
+- SRD-197 Material views
+- SRD-198 Tools and consumables
+- SRD-199 Mobile equipment
+- SRD-200 Location of parts and equipment
+- SRD-201 Controlled access to the schedule
+- SRD-202 Critical path
+- SRD-203 Resource loading
+- SRD-204 Conflict detection
+- SRD-205 Conflict resolution proposal
+- SRD-206 Duration simulation
+- SRD-207 Dependencies
+- SRD-208 Area congestion
+- SRD-209 Calendar consistency with P6
+- SRD-210 Detailed schedules
+- SRD-211 Milestones and phases
+- SRD-212 Baselines and scenarios
+- SRD-213 Schedule change log
+- SRD-214 Shift lookahead
+- SRD-215 Progress curves
+- SRD-216 Schedule indicators
+- SRD-217 Central isolation planning
+- SRD-218 Isolation conflicts
+- SRD-219 Blind lists
+- SRD-220 Use outside Events
+- SRD-221 Digital release
+- SRD-222 Logic checks
+- SRD-223 Isolation effort in the plan
+- SRD-224 Isolation status on drawings
+- SRD-225 Blind status in the field
+- SRD-226 Labels and tags
+- SRD-227 Checks on removal
+- SRD-228 Permit to work
+- SRD-229 Permit configuration
+- SRD-230 Combined permits
+- SRD-231 Permit printing
+- SRD-232 Permit status board
+- SRD-233 Gas test and confined space records
+- SRD-234 Management of change
+- SRD-235 Safety audits in the field
+- SRD-236 Process safety
+- SRD-237 Safety indicators
+- SRD-238 Safeguarding
+- SRD-239 Clearance and radiation protection data
+- SRD-240 Incident reporting
+- SRD-241 Planning progress
+- SRD-242 Preparation trend
+- SRD-243 Planner productivity
+- SRD-244 Status queries
+- SRD-245 Readiness check before start
+- SRD-246 Readiness indicators
+- SRD-247 Deliverable tracking
+- SRD-248 External assurance
+- SRD-249 Planning-phase reports
+- SRD-250 Tender status
+- SRD-251 Permit preparation status
+- SRD-252 Capture from any device
+- SRD-253 Mobile platform coverage
+- SRD-254 Devices for hazardous areas
+- SRD-255 Task list
+- SRD-256 Progress reporting
+- SRD-257 Live task assignment
+- SRD-258 Ready-to-start indicator
+- SRD-259 Live progress view
+- SRD-260 Field progress to P6
+- SRD-261 Contractor reporting
+- SRD-262 Photos
+- SRD-263 Documents on the device
+- SRD-264 Digital forms and checklists
+- SRD-265 Electronic signatures
+- SRD-266 Workforce communication
+- SRD-267 Issue and delay reporting
+- SRD-268 Shift handover report
+- SRD-269 Location of persons and equipment
+- SRD-270 Material and kit status
+- SRD-271 Productivity measurement
+- SRD-272 Supervisor overview
+- SRD-273 Quality packages
+- SRD-274 Inspection planning
+- SRD-275 Quality sign-off
+- SRD-276 Weld records
+- SRD-277 Examination requests
+- SRD-278 Line inspection lists
+- SRD-279 Fabrication records
+- SRD-280 Certificate linking
+- SRD-281 Flange management
+- SRD-282 Completions
+- SRD-283 Punch lists
+- SRD-284 System handover
+- SRD-285 Start-up readiness
+- SRD-286 Closure check
+- SRD-287 Documentation control
+- SRD-288 Real-time dashboards
+- SRD-289 Configurable dashboards
+- SRD-290 Early warnings
+- SRD-291 Multi-event overview
+- SRD-292 Mobile dashboards
+- SRD-293 Indicator definition
+- SRD-294 Progress curve with forecast
+- SRD-295 Progress views
+- SRD-296 Resource performance
+- SRD-297 Report design
+- SRD-298 Scheduled reports
+- SRD-299 Reports on request
+- SRD-300 Automated reports
+- SRD-301 Report export to spreadsheet
+- SRD-302 Close-out report
+- SRD-303 Post-event review
+- SRD-304 Archive
+- SRD-305 Lessons learned
+- SRD-306 Lessons into actions
+- SRD-307 Knowledge retention
+- SRD-308 Feedback to estimates
+- SRD-309 Internal benchmarking
+- SRD-310 External benchmarking
+- SRD-311 Post-event analysis
+- SRD-312 Guided event set-up
+- SRD-313 Handover summaries
+- SRD-314 Schedule optimisation
+- SRD-315 Progress forecasting
+- SRD-316 Process benchmarking
+- SRD-317 Human decision
+- SRD-318 Process template
+- SRD-319 Preloaded content
+- SRD-320 Initial data load
+- SRD-321 Test environment
+- SRD-322 Contractor bulk provisioning
+- SRD-323 Time-limited accounts
+- SRD-324 Offboarding export
+- SRD-325 Rust
+- SRD-326 PostgreSQL
+- SRD-327 Server-rendered pages
+- SRD-328 htmx as only framework
+- SRD-329 Larger client-side code
+- SRD-330 User capacity
+- SRD-331 Dedicated machine
+- SRD-332 Docker image
+- SRD-333 Independent components
+- SRD-334 Field execution component
+- SRD-335 Optional modules
+- SRD-336 Stable SAP connector interface
+- SRD-337 SAP adapter per installation

@@ -23,3 +23,153 @@ STATEMENT: The deployable web application specified by this repository.
 UID: TRM-002
 TITLE: Operator
 STATEMENT: The person or system that deploys and monitors the Service.
+
+[TERM]
+UID: TRM-003
+TITLE: Event
+STATEMENT: A shutdown, turnaround or outage of one or more Units, planned and executed as one undertaking.
+
+[TERM]
+UID: TRM-004
+TITLE: Unit
+STATEMENT: A process unit of a plant that is shut down and started up as a whole.
+
+[TERM]
+UID: TRM-005
+TITLE: User
+STATEMENT: A person who signs in to the Service.
+
+[TERM]
+UID: TRM-006
+TITLE: Administrator
+STATEMENT: A User who configures the Service and manages Users.
+
+[TERM]
+UID: TRM-007
+TITLE: Role
+STATEMENT: A named set of permissions and views that is assigned to Users.
+
+[TERM]
+UID: TRM-008
+TITLE: Owner
+STATEMENT: The company that operates the plant and runs the Event.
+
+[TERM]
+UID: TRM-009
+TITLE: Contractor
+STATEMENT: A company that performs work for the Owner during an Event.
+
+[TERM]
+UID: TRM-010
+TITLE: Planner
+STATEMENT: A User who prepares Work Packages.
+
+[TERM]
+UID: TRM-011
+TITLE: Supervisor
+STATEMENT: A User who directs Crews in the field.
+
+[TERM]
+UID: TRM-012
+TITLE: Crew
+STATEMENT: A group of workers who perform work together in the field.
+
+[TERM]
+UID: TRM-013
+TITLE: Scope Item
+STATEMENT: One piece of work requested for an Event.
+
+[TERM]
+UID: TRM-014
+TITLE: Scope Freeze
+STATEMENT: The date after which the scope of an Event may change only through the late-work approval route.
+
+[TERM]
+UID: TRM-015
+TITLE: Work Package
+STATEMENT: The planned content of an approved Scope Item: Activities, resources, materials and documents.
+
+[TERM]
+UID: TRM-016
+TITLE: Activity
+STATEMENT: A step of a Work Package that is scheduled in P6.
+
+[TERM]
+UID: TRM-017
+TITLE: Job
+STATEMENT: A Work Package or Activity as executed in the field.
+
+[TERM]
+UID: TRM-018
+TITLE: Job Card
+STATEMENT: Step-by-step instructions for an Activity.
+
+[TERM]
+UID: TRM-019
+TITLE: Template
+STATEMENT: A reusable pattern for scope lists, Work Packages or Activities.
+
+[TERM]
+UID: TRM-020
+TITLE: Norm
+STATEMENT: A standard value of man-hours or duration for a type of activity.
+
+[TERM]
+UID: TRM-021
+TITLE: Isolation
+STATEMENT: The separation of equipment from process media or energy for safe work.
+
+[TERM]
+UID: TRM-022
+TITLE: Blind
+STATEMENT: A plate inserted at a flange to isolate a line.
+
+[TERM]
+UID: TRM-023
+TITLE: Blind List
+STATEMENT: The list of Blinds of an Event or Unit with their positions and data.
+
+[TERM]
+UID: TRM-024
+TITLE: Permit
+STATEMENT: A written authorisation to perform a defined piece of work under stated safety conditions.
+
+[TERM]
+UID: TRM-025
+TITLE: Request for Quotation
+STATEMENT: A request to one or more Contractors to price defined work.
+
+[TERM]
+UID: TRM-026
+TITLE: Bid
+STATEMENT: The answer of a Contractor to a Request for Quotation.
+
+[TERM]
+UID: TRM-027
+TITLE: Punch Item
+STATEMENT: A defect or open point found at completion that must be closed before handover.
+
+[TERM]
+UID: TRM-028
+TITLE: Dashboard
+STATEMENT: A page that shows Indicators and status for monitoring.
+
+[TERM]
+UID: TRM-029
+TITLE: Indicator
+STATEMENT: A calculated measure of status or performance.
+
+[TERM]
+UID: TRM-030
+TITLE: Field Client
+STATEMENT: The pages of the Service used on mobile devices in the field, including their offline part.
+
+[TERM]
+UID: TRM-031
+TITLE: SAP
+STATEMENT: The ERP system of the customer.
+
+[TERM]
+UID: TRM-032
+TITLE: P6
+STATEMENT: Oracle Primavera P6, the scheduler and master of the schedule.

@@ -1,0 +1,1096 @@
+% → SYS-003 to SYS-022, SRD-005 to SRD-337 (source ID in each SOURCE field; open items QST-002 to QST-030, ASM-002 to ASM-006)
+% STO software suite: requirements specification
+% One requirement per \req line:  \req[priority]{ID}{title}{statement}{note}
+% Compile with pdflatex (three runs for table widths and the index).
+\documentclass[a4paper,10pt,twoside=false,parskip=half,headings=small,numbers=noenddot]{scrreprt}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage[a4paper,left=25mm,right=25mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{xcolor}
+\usepackage{array,booktabs,longtable}
+\usepackage{scrlayer-scrpage}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,
+            pdftitle={STO software suite: requirements specification}]{hyperref}
+
+% ---------- look ----------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{muted}{HTML}{6B6B6B}
+\addtokomafont{chapter}{\color{accent}}
+\addtokomafont{section}{\color{accent}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\clearpairofpagestyles
+\ihead{STO software suite: requirements specification}
+\ohead{Draft 0.6}
+\cfoot{\pagemark}
+\setkomafont{pageheadfoot}{\small\sffamily\color{muted}}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{8pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- index of requirements ----------
+\addtotoclist[\jobname]{lor}
+\newcommand*{\listoflorname}{Index of requirements}
+\setuptoc{lor}{totoc}
+\DeclareTOCStyleEntry[level=1,indent=0pt,numwidth=17mm,beforeskip=0pt]{tocline}{reqentry}
+
+% ---------- requirement markup ----------
+\newcommand{\reqid}[1]{\textcolor{accent}{\sffamily\bfseries\small #1}}
+\newcommand{\prio}[1]{{\small\sffamily #1}}
+\makeatletter
+\newcommand{\req}[5][Open]{%
+  \reqid{#2}\label{req:#2}%
+  \addcontentsline{lor}{reqentry}{\protect\numberline{#2}#3}%
+  & \textbf{#3}\newline #4%
+  \if\relax\detokenize{#5}\relax\else\newline{\small\itshape\color{muted}Note: #5}\fi
+  & \prio{#1} \\ \addlinespace[3pt]}
+\makeatother
+\newenvironment{reqtable}{%
+  \longtable{@{}p{15mm}>{\raggedright\arraybackslash}p{120mm}>{\raggedright\arraybackslash}p{14mm}@{}}
+  \toprule
+  {\small\sffamily\bfseries ID} & {\small\sffamily\bfseries Requirement} & {\small\sffamily\bfseries Priority}\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot}{\endlongtable}
+
+\begin{document}
+
+% ---------- title ----------
+\subject{Requirements specification}
+\title{STO Software Suite}
+\subtitle{Shutdown, turnaround and outage management\\ for chemical plants}
+\date{Draft 0.6 \textperiodcentered{} 3 December 2026}
+\publishers{Project TATool\\[1ex] {\normalsize Draft for discussion. Priorities are not yet agreed.}}
+\maketitle
+
+\tableofcontents
+
+% =====================================================================
+\chapter{Introduction}
+
+\section{Purpose}
+
+This document lists the requirements for a software suite that supports the
+management of shutdowns, turnarounds and outages (STO) of one or several
+plants in the chemical industry. It has three uses:
+
+\begin{itemize}
+  \item as the source for a requirements management tool, with one record per requirement;
+  \item as a project document that records what the suite is expected to do;
+  \item as a basis for discussion with potential partners and suppliers.
+\end{itemize}
+
+\section{Scope}
+
+The suite covers the whole life cycle of an event: long-range planning, scope
+definition, work preparation, estimating and tendering, materials, isolations
+and permits, field execution, quality and handover, reporting, and close-out.
+It serves owner staff and contractors, in the office and in the field.
+
+\section{Fixed decisions}
+
+\begin{longtable}{@{}p{35mm}>{\raggedright\arraybackslash}p{118mm}@{}}
+\toprule
+{\small\sffamily\bfseries Topic} & {\small\sffamily\bfseries Decision}\\
+\midrule
+Scheduling & Oracle Primavera P6 is the scheduler and the master of the schedule. The suite does not need a scheduling engine of its own.\\\addlinespace[3pt]
+ERP & SAP is the ERP system. The suite is fully connected to it. How it is connected is settled for each customer installation.\\\addlinespace[3pt]
+Implementation & The suite is built in Rust on PostgreSQL. Third-party open-source libraries may be used. Its user interface consists of server-rendered web pages with htmx and small page scripts; there are no native mobile apps. The field pages also work offline. It is sized for about 1,000 users, about 200 of them at the same time, and runs on a dedicated machine or as a Docker image. Chapter~\ref{ch:implementation} holds the details.\\
+\bottomrule
+\end{longtable}
+
+Two external products are named because they are fixed: Primavera P6 and SAP.
+Other product names appear only as examples of a class of system.
+
+Chapters 2 to 7 say what the suite shall do and stay neutral about technology.
+Chapter~\ref{ch:implementation} fixes how it is built and operated.
+
+\section{How the requirements are written}
+
+Requirements are grouped into six chapters (2 to 7) and twenty sections.
+Chapter~\ref{ch:implementation} adds implementation constraints with the prefix
+IM, written in the same form. Each section
+has a two-letter prefix, and each requirement has an identifier made of that
+prefix and a running number, for example \reqid{SC-10}. Identifiers are stable:
+a requirement keeps its identifier when it is moved, and identifiers of deleted
+requirements are not reused.
+
+Every requirement has the following attributes.
+
+\begin{longtable}{@{}p{35mm}>{\raggedright\arraybackslash}p{118mm}@{}}
+\toprule
+{\small\sffamily\bfseries Attribute} & {\small\sffamily\bfseries Meaning}\\
+\midrule
+ID & Stable identifier, prefix and number.\\\addlinespace[3pt]
+Title & Short name of the requirement.\\\addlinespace[3pt]
+Statement & What the suite, or the supplier, shall do.\\\addlinespace[3pt]
+Priority & See the table below.\\\addlinespace[3pt]
+Note & Optional. Dependencies, overlaps and open questions.\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}p{35mm}>{\raggedright\arraybackslash}p{118mm}@{}}
+\toprule
+{\small\sffamily\bfseries Priority} & {\small\sffamily\bfseries Meaning}\\
+\midrule
+Must & Mandatory. In this draft only the requirements that follow from the fixed decisions carry this value.\\\addlinespace[3pt]
+Should & Important, but the suite is usable without it. Not yet assigned.\\\addlinespace[3pt]
+Could & Desirable or optional.\\\addlinespace[3pt]
+Open & Priority not yet decided. This is the value of most requirements in this draft.\\\addlinespace[3pt]
+Review & In doubt because of a fixed decision. To be confirmed or removed.\\\addlinespace[3pt]
+n/a & Not applicable because of a fixed decision. Kept so that the identifier stays traceable.\\
+\bottomrule
+\end{longtable}
+
+\section{Origin and status}
+
+The requirements were derived from the public material of fourteen commercial
+STO products, reviewed in November 2026, and merged into a feature catalogue
+of 330 entries. Ten entries come from common practice and not from that
+material: \reqid{ON-19}, \reqid{CN-21}, \reqid{CN-22}, \reqid{ES-16},
+\reqid{MT-16}, \reqid{SH-17}, \reqid{HS-22}, \reqid{HS-23}, \reqid{FX-26} and
+\reqid{FX-27}.
+
+The statements in this document were written from that catalogue. They have
+not yet been reviewed by the people who will use the suite, and no requirement
+has an acceptance criterion yet.
+
+The implementation constraints in chapter~\ref{ch:implementation} are
+decisions of the project, taken on 3 December 2026. They do not come from the
+product material.
+
+\section{Overview}
+
+\begin{longtable}{@{}p{60mm}p{12mm}>{\raggedright\arraybackslash}p{62mm}>{\raggedleft\arraybackslash}p{12mm}@{}}
+\toprule
+{\small\sffamily\bfseries Chapter} & {\small\sffamily\bfseries Prefix} & {\small\sffamily\bfseries Section} & {\small\sffamily\bfseries Count}\\
+\midrule
+\endhead
+2 Platform and access & IF & User interfaces and access & 20\\
+ & AD & Administration, security and hosting & 15\\\addlinespace[3pt]
+3 Integration and data & CN & Connectors and data exchange & 27\\
+ & MD & Master data and libraries & 14\\\addlinespace[3pt]
+4 Event preparation & EV & Event set-up and long-range planning & 13\\
+ & SC & Scope management & 19\\
+ & PL & Work planning and work packages & 22\\
+ & ES & Estimating, budget and cost control & 17\\
+ & CT & Contracting and tendering & 11\\
+ & MT & Materials and logistics & 16\\
+ & SH & Scheduling & 18\\
+ & HS & Isolations, permits and safety & 23\\
+ & PP & Planning progress and readiness & 12\\\addlinespace[3pt]
+5 Execution and completion & FX & Field execution with mobile devices & 28\\
+ & QA & Quality, inspection and completions & 14\\\addlinespace[3pt]
+6 Control, learning and optimisation & RP & Reporting, dashboards and indicators & 15\\
+ & CO & Close-out, lessons learned and benchmarking & 9\\
+ & AI & Assistance and optimisation & 9\\\addlinespace[3pt]
+7 Delivery and commercial terms & ON & Onboarding, implementation and support & 20\\
+ & LI & Licensing and commercial model & 8\\
+\midrule
+ & & Total requirements & 330\\\addlinespace[3pt]
+8 Implementation & IM & Implementation constraints & 9\\
+\bottomrule
+\end{longtable}
+
+\section{Open points}
+
+\begin{enumerate}
+  \item \textbf{SAP landscape per customer.} Every customer has its own SAP
+        release, deployment and interfaces. They are clarified for each
+        installation and decide how the adapter of \reqid{IM-09} is built for
+        \reqid{CN-01} to \reqid{CN-04}.
+  \item \textbf{Requirements in doubt.} \reqid{CN-05} to \reqid{CN-08} and
+        \reqid{CN-11} connect systems other than SAP and Primavera P6.
+        They carry the priority \emph{Review}.
+  \item \textbf{Design of the offline client.} Which data is taken offline,
+        the rules for conflicts, the technology of the client and the storage
+        limits of the target devices; see section~\ref{sec:offline}.
+  \item \textbf{Primavera P6 edition.} Which edition is in use and which of
+        its interfaces the suite may call.
+  \item \textbf{Operator.} Who operates the suite: the owner or a supplier
+        (\reqid{AD-01}, \reqid{AD-02}).
+  \item \textbf{Milestones.} The sequence in section~\ref{sec:milestones} is
+        a proposal and is not agreed.
+  \item \textbf{Priorities and acceptance criteria.} Each requirement needs an
+        agreed priority and a criterion by which it can be tested.
+  \item \textbf{Overlaps.} A few requirements describe the same function from
+        two angles. They are marked in the notes and should be merged.
+\end{enumerate}
+
+\section{Abbreviations}
+
+\begin{longtable}{@{}p{22mm}>{\raggedright\arraybackslash}p{131mm}@{}}
+BOM & Bill of materials\\
+ERP & Enterprise resource planning system\\
+P6 & Oracle Primavera P6\\
+P\&ID & Piping and instrumentation diagram\\
+STO & Shutdown, turnaround, outage\\
+WBS & Work breakdown structure\\
+\end{longtable}
+
+% =====================================================================
+\chapter{Platform and access}
+
+This chapter covers how people reach the suite and how it is operated:
+clients, views, administration, security and hosting.
+
+\section{User interfaces and access (IF)}
+
+\subsection{Clients and devices}
+\begin{reqtable}
+\req[Must]{IF-01}{Web browser client}{The suite shall be usable in current standard web browsers without local installation.}{Follows from IM-03 and IM-04.}
+\req[n/a]{IF-02}{Native mobile app}{The suite shall provide a native app for the common mobile operating systems, distributable through app stores or device management.}{Not applicable: no native apps (IM-04).}
+\req[Must]{IF-03}{Mobile-optimised web interface}{The suite shall be usable on phones and tablets through the browser, without installing an app.}{Follows from IM-04.}
+\req[Must]{IF-04}{Offline mode}{The mobile client shall keep working without network coverage and synchronise when the connection returns, with defined handling of conflicting changes.}{Mandatory: crews may work in Ex areas without a network connection. See section~\ref{sec:offline}.}
+\req{IF-05}{Field and office parity}{Functions needed in the field shall be available on the mobile client with the same behaviour as on the desktop.}{}
+\req{IF-06}{Control-room display}{The suite shall provide large-screen views of scheduled and running work, including an unattended mode that rotates through selected views.}{}
+\end{reqtable}
+
+\subsection{Roles and personal views}
+\begin{reqtable}
+\req{IF-07}{Role-based views}{Each role shall see only the data and functions relevant to it, with filters, sorting and layout that can be stored per role.}{}
+\req{IF-08}{Personal dashboard}{Each user shall have a start page showing own tasks, actions and events.}{}
+\req{IF-09}{Contractor access}{Contractors shall be able to work in the suite without an account in the ERP system, restricted to their own scope.}{}
+\req{IF-20}{Concurrent editing}{Several users shall be able to work on the same object at the same time without losing each other's changes.}{}
+\end{reqtable}
+
+\subsection{Usability and localisation}
+\begin{reqtable}
+\req{IF-10}{Localisation}{The user interface, field names, messages and document templates shall be available in several languages, selectable per user.}{}
+\req{IF-11}{Accessibility}{The user interface shall conform to a recognised accessibility standard, for example WCAG 2.1 AA.}{}
+\req{IF-12}{Notifications}{Users shall be able to subscribe to objects and receive notifications on status changes and configurable deviations, at least by e-mail and mobile push.}{Mobile push needs a service worker and a small page script (IM-03).}
+\req{IF-19}{In-app guidance}{The suite shall offer context-related guidance for each process step.}{}
+\end{reqtable}
+
+\subsection{Scanning, printing and visual navigation}
+\begin{reqtable}
+\req{IF-13}{Code scanning}{The clients shall read barcodes and QR codes to open the related record or show its status.}{Default: QR codes that contain a link, read with the camera of the device. Scanning inside the page is an option.}
+\req{IF-14}{Print output}{The suite shall print indexed work packages, lists and labels, including bulk printing of a filtered selection.}{}
+\req{IF-15}{Interactive Gantt view}{The suite shall display activities in an interactive Gantt and grid view.}{Primavera P6 remains the schedule master; this view is for display and review.}
+\req{IF-16}{Drawing viewer with markup}{Users shall be able to view and mark up drawings, P\&IDs and photos, and to see status as colour coding on drawings.}{Markup needs a page script (IM-03).}
+\req[Could]{IF-17}{Visual plant navigation}{The suite shall be able to link jobs to objects in 3D models, 360-degree imagery or a digital twin, where such data exists.}{Optional module. Large client libraries are allowed in it (IM-03).}
+\req{IF-18}{Map view}{The suite shall show jobs, resources and equipment on a map or plot plan.}{Pan and zoom need a small page script (IM-03).}
+\end{reqtable}
+
+\section{Administration, security and hosting (AD)}
+
+\subsection{Deployment}
+\begin{reqtable}
+\req{AD-01}{Hosted service}{The suite shall be available as a service operated by the supplier.}{Who operates the suite is open. The form of deployment is fixed by IM-06 and IM-07.}
+\req{AD-02}{Customer-operated deployment}{The suite shall be deployable on infrastructure operated by the customer.}{See IM-06 and IM-07.}
+\req[Review]{AD-03}{Deployment in the SAP landscape}{The suite shall be able to run inside the customer's SAP landscape or on SAP's extension platform.}{In doubt: the suite is a stand-alone application (IM-01, IM-06, IM-07).}
+\req{AD-04}{Hosting location}{The customer shall be able to choose the hosting provider or region, and the data location shall be fixed by contract.}{}
+\req{AD-14}{Central updates}{All users shall work on the same current version, and updates shall not require action on client devices.}{}
+\end{reqtable}
+
+\subsection{Access and identity}
+\begin{reqtable}
+\req{AD-05}{Role-based access control}{Access shall be controlled by roles and permissions that can differ per event.}{}
+\req{AD-06}{Single sign-on}{Users shall sign in through the corporate identity provider.}{}
+\req{AD-07}{Multi-factor authentication}{The suite shall support multi-factor authentication and allow it to be enforced.}{}
+\req{AD-12}{User administration}{Administrators shall manage users and see usage per user and licence.}{}
+\end{reqtable}
+
+\subsection{Security and data protection}
+\begin{reqtable}
+\req{AD-08}{Audit trail}{Every change to a record shall be logged with user, time and previous value.}{}
+\req{AD-09}{Encryption}{Data shall be encrypted in transit and at rest.}{}
+\req{AD-10}{Backup and availability}{Backups, recovery times and availability shall be defined and reported.}{}
+\req{AD-11}{Security assurance}{The supplier shall provide evidence of regular security testing and of a recognised information security certification.}{}
+\req{AD-15}{Data ownership}{The customer shall own its data, which shall be isolated from the data of other customers.}{}
+\end{reqtable}
+
+\subsection{Configuration}
+\begin{reqtable}
+\req{AD-13}{Workflow configuration}{Administrators shall be able to adjust workflows without programming.}{}
+\end{reqtable}
+
+% =====================================================================
+\chapter{Integration and data}
+
+This chapter covers the connections to SAP, Primavera P6 and other systems,
+and the master data the suite works with.
+
+\section{Connectors and data exchange (CN)}
+
+\subsection{SAP}
+\begin{reqtable}
+\req[Must]{CN-01}{SAP maintenance objects, inbound}{The suite shall read notifications, maintenance orders, operations, revisions, functional locations and equipment from SAP.}{Follows from the fixed decision on SAP. Adapted for each installation (IM-09).}
+\req[Must]{CN-02}{SAP write-back}{The suite shall write operations, dates, confirmations and status back to SAP, automatically or on demand.}{Follows from the fixed decision on SAP. Adapted for each installation (IM-09).}
+\req[Must]{CN-03}{SAP materials and purchasing}{The suite shall read material masters and stock from SAP, and shall create and track reservations, purchase requisitions and purchase orders in SAP.}{Follows from the fixed decision on SAP. Adapted for each installation (IM-09).}
+\req[Must]{CN-04}{SAP cost objects}{The suite shall read cost centres, WBS elements, labour rates and actual costs from SAP.}{Follows from the fixed decision on SAP. Adapted for each installation (IM-09).}
+\req[n/a]{CN-25}{Operation inside the ERP system}{The suite shall be able to run inside the SAP landscape, so that no separate interface is needed.}{Not applicable: the suite is a stand-alone application (IM-01).}
+\end{reqtable}
+
+\subsection{Primavera P6}
+\begin{reqtable}
+\req[Must]{CN-09}{Primavera P6, outbound}{The suite shall transfer activities, resources, durations, dates and logic links to Primavera P6.}{Follows from the fixed decision on scheduling.}
+\req[Must]{CN-10}{Primavera P6, inbound}{The suite shall read dates and progress from Primavera P6 and treat P6 as the source of the schedule.}{Follows from the fixed decision on scheduling.}
+\end{reqtable}
+
+\subsection{Other maintenance and scheduling systems}
+\begin{reqtable}
+\req[Review]{CN-05}{IBM Maximo}{The suite shall exchange asset and work order data with IBM Maximo.}{In doubt: SAP is the ERP system.}
+\req[Review]{CN-06}{Oracle asset management}{The suite shall exchange asset and work order data with Oracle's asset management system.}{In doubt: SAP is the ERP system.}
+\req[Review]{CN-07}{IFS}{The suite shall exchange asset and work order data with IFS.}{In doubt: SAP is the ERP system.}
+\req[Review]{CN-08}{Other maintenance and operations systems}{The suite shall be able to exchange data with further maintenance and operations systems.}{In doubt: SAP is the ERP system.}
+\req[Review]{CN-11}{Microsoft Project}{The suite shall import and export schedules in Microsoft Project format.}{In doubt: Primavera P6 is the scheduler.}
+\end{reqtable}
+
+\subsection{Operational and engineering systems}
+\begin{reqtable}
+\req{CN-14}{Permit-to-work system}{The suite shall show the permit status per job from an external permit-to-work system.}{}
+\req{CN-15}{Isolation system}{The suite shall read isolation status from an external lock-out or operations log system.}{}
+\req{CN-20}{Identity provider}{The suite shall authenticate users against the corporate identity provider.}{}
+\req{CN-21}{Document management system}{The suite shall link to drawings and documents held in an external document management system.}{}
+\req{CN-22}{Time and attendance, gate access}{The suite shall read contractor attendance and hours from access control or timekeeping systems.}{}
+\req{CN-23}{Capital project systems}{The suite shall exchange scope and status with the systems used for capital projects.}{}
+\req{CN-24}{Equipment data}{The suite shall be able to use equipment and sensor data alongside work data.}{}
+\req{CN-26}{Engineering data}{The suite shall be able to use 3D models and laser scans of the plant.}{Belongs to the optional module of IF-17.}
+\end{reqtable}
+
+\subsection{Generic data exchange}
+\begin{reqtable}
+\req{CN-12}{Spreadsheet and CSV exchange}{The suite shall import and export its main objects as spreadsheet and CSV files, with templates.}{}
+\req{CN-13}{PDF export}{The suite shall export work packages, lists and reports as PDF.}{}
+\req{CN-16}{Business intelligence tools}{The suite shall make its data available to external business intelligence tools.}{}
+\req{CN-17}{Public programming interface}{The suite shall offer a documented, versioned programming interface for all main objects.}{}
+\req{CN-18}{Staged exchange with review}{Data transfers shall be able to pass through a review step before they are posted to the target system.}{}
+\req{CN-19}{Configurable mapping}{Field mappings and business rules of the interfaces shall be configurable without programming.}{}
+\req{CN-27}{Legacy desktop databases}{The suite shall be able to exchange data with legacy desktop databases.}{Probably needed for migration only.}
+\end{reqtable}
+
+\section{Master data and libraries (MD)}
+
+\subsection{Plant and asset data}
+\begin{reqtable}
+\req{MD-01}{Plant structure}{The suite shall hold the plant structure down to component level, taken from SAP and extendable in the suite.}{}
+\req{MD-06}{Material catalogue}{The suite shall hold a material catalogue in which articles are linked to pipe specifications.}{}
+\req{MD-07}{Flange connection data}{The suite shall hold bolts, nuts, gaskets and tightening values per flange connection, in line with the applicable standards, for example DIN EN 1591-4 and VDI 2775.}{}
+\req{MD-10}{Media per component}{Photos, graphics and documents shall be stored per equipment item.}{}
+\end{reqtable}
+
+\subsection{Planning libraries}
+\begin{reqtable}
+\req{MD-02}{Job library}{The suite shall hold standard jobs per equipment type that can be reused across events.}{}
+\req{MD-03}{Estimating norms}{The suite shall hold norms for man-hours and durations per activity, delivered by discipline and extendable with the customer's own norms.}{}
+\req{MD-04}{Resource catalogue}{The suite shall hold trades, crews and crew sizes.}{}
+\req{MD-05}{Calendars and shift patterns}{The suite shall hold working calendars and shift patterns per contractor.}{}
+\req{MD-08}{Isolation templates}{The suite shall hold reusable isolation and blind lists per unit.}{}
+\req{MD-13}{Cost data}{The suite shall hold unit rates and cost data for estimating.}{}
+\req{MD-14}{Welder register}{The suite shall hold a register of welders and their qualifications.}{}
+\end{reqtable}
+
+\subsection{Reuse and configuration}
+\begin{reqtable}
+\req{MD-09}{Reuse of previous events}{A previous event, or selected work packages from it, shall be usable as the starting point of a new event.}{}
+\req{MD-11}{Configurable lists and fields}{Value lists and additional fields shall be configurable by the customer.}{}
+\req{MD-12}{Configurable data model}{The customer shall be able to define additional objects and attributes without programming.}{}
+\end{reqtable}
+
+% =====================================================================
+\chapter{Event preparation}
+
+This chapter follows the preparation of an event, from its definition through
+scope, work planning, cost, tendering, materials, scheduling and safety to the
+check that the plant is ready to start.
+
+\section{Event set-up and long-range planning (EV)}
+
+\subsection{Event definition and portfolio}
+\begin{reqtable}
+\req{EV-01}{Event definition}{An event shall be defined with its dates, units, complexity, milestones and default settings.}{}
+\req{EV-02}{Event portfolio}{The suite shall show all planned events together and check resource availability across them.}{}
+\req{EV-03}{Long-range plan}{The suite shall hold a multi-year plan of future events.}{}
+\req{EV-11}{Emergency outages}{An unplanned outage shall be set up quickly, with a reduced process.}{}
+\req{EV-12}{Small shutdowns and routine work}{The suite shall also be usable for small shutdowns and routine maintenance.}{}
+\req{EV-13}{Capital project work}{Project work shall be planned and coordinated inside the event together with maintenance work.}{}
+\end{reqtable}
+
+\subsection{Process and governance}
+\begin{reqtable}
+\req{EV-04}{Phase and gate model}{The suite shall provide a configurable model of phases, gates and workflows.}{}
+\req{EV-05}{Work-process deployment}{Process activities with their deliverables and job aids shall be assigned to team members and tracked.}{}
+\req{EV-06}{Scalable process}{The depth of the process shall be selectable according to the size and complexity of the event.}{}
+\req{EV-07}{Team organisation}{Roles and responsibilities shall be assigned to named persons per event.}{}
+\req{EV-08}{Action register}{Action items of the team shall be kept in one register with owner, due date and status.}{}
+\end{reqtable}
+
+\subsection{Risk and readiness}
+\begin{reqtable}
+\req{EV-09}{Risk register}{The suite shall hold a risk register per event with mitigations and their status, and shall offer a catalogue of typical risks.}{}
+\req{EV-10}{Readiness self-assessment}{The team shall be able to assess the readiness of the organisation against a defined set of criteria.}{}
+\end{reqtable}
+
+\section{Scope management (SC)}
+
+\subsection{Collection}
+\begin{reqtable}
+\req{SC-01}{Scope collection from several sources}{The suite shall collect scope from SAP notifications, preventive maintenance orders, inspection results, projects and manual entry.}{}
+\req{SC-02}{Scope request with justification}{Each scope request shall carry a justification, supporting documents, a budget figure and a risk rating.}{}
+\req{SC-03}{Scope list from templates or history}{A scope list shall be started from a template or from a previous event.}{}
+\req{SC-16}{Field scoping}{Scope shall be captured on a mobile device at the equipment, including photos.}{}
+\req{SC-17}{Suggested scope}{The suite shall propose scope items from SAP history and previous events.}{Same function as AI-02.}
+\req{SC-18}{Scope documents}{Documents and drawings shall be attached to the scope item and visible on it.}{}
+\req{SC-19}{Single scope list}{All stakeholders shall work on one shared scope list.}{}
+\end{reqtable}
+
+\subsection{Assessment and approval}
+\begin{reqtable}
+\req{SC-04}{Risk-based assessment}{Scope items shall be assessed with a configurable risk matrix covering at least safety, environment and cost.}{}
+\req{SC-05}{Scope challenge}{Each request shall pass a documented challenge step in which it is accepted, changed or rejected.}{}
+\req{SC-06}{Approval workflow}{Scope approval shall follow a workflow with configurable steps and approvers.}{}
+\req{SC-07}{Early estimate}{Cost, hours and duration shall be estimated per scope item before detailed planning.}{}
+\req{SC-08}{Budget control during scoping}{The running cost of the scope shall be shown against the event budget.}{}
+\req{SC-09}{Grouping and merging}{Scope items shall be linked as parent and child, and similar requests merged without losing their detail.}{}
+\end{reqtable}
+
+\subsection{Freeze and change control}
+\begin{reqtable}
+\req{SC-10}{Scope freeze}{The scope shall be frozen at a set date, after which additions are blocked.}{}
+\req{SC-11}{Late-work process}{Additions after the freeze shall follow a separate approval route.}{}
+\req{SC-12}{Scope change tracking}{Every change to the frozen scope shall be recorded with its effect on budget and schedule.}{}
+\req{SC-13}{Discovery work}{Work found during execution shall be captured, assessed and routed for approval.}{}
+\end{reqtable}
+
+\subsection{Traceability and hand-over}
+\begin{reqtable}
+\req{SC-14}{Traceability}{The history of each scope item and of the decisions on it shall be retrievable and reportable.}{}
+\req{SC-15}{Hand-over to work preparation}{Approved scope shall pass into work planning without re-entry.}{}
+\end{reqtable}
+
+\section{Work planning and work packages (PL)}
+
+\subsection{Work package content}
+\begin{reqtable}
+\req{PL-01}{Work package}{Each approved scope item shall be planned as a work package with activities, resources, materials and documents.}{}
+\req{PL-02}{Job cards}{Activities shall be detailed into step-by-step job cards.}{}
+\req{PL-05}{Resource and crew estimate}{Hours, trades and crew size shall be estimated per activity.}{}
+\req{PL-06}{Material take-off}{The bill of materials shall be defined per work package and linked to SAP materials.}{}
+\req{PL-07}{Tools and support services}{Tools, consumables and support services such as scaffolding, cranes and insulation shall be planned per job.}{}
+\req{PL-09}{Permit pre-planning}{Permit requirements shall be defined in the work package.}{}
+\req{PL-10}{Inspection hold points}{Inspection hold points shall be defined in the work package.}{}
+\req{PL-11}{Attachments}{Drawings, photos and specifications shall be attached to the work package.}{}
+\req{PL-15}{Responsibility per activity}{A responsible person or role shall be assigned to each activity.}{}
+\req{PL-16}{Ad-hoc activities}{Planners shall be able to add activities that are not in a template.}{}
+\req{PL-22}{Pre-work}{Preparatory field work before the event shall be planned and tracked.}{}
+\end{reqtable}
+
+\subsection{Templates and automation}
+\begin{reqtable}
+\req{PL-03}{Package generation from templates}{Work packages shall be generated from templates.}{}
+\req{PL-04}{Template proposal}{The suite shall propose suitable templates by equipment type and kind of job.}{}
+\req{PL-17}{Feedback into job plans}{Feedback from execution shall be used to improve the stored job plans.}{}
+\req{PL-18}{Standard work breakdown}{Work packages shall follow a uniform breakdown and naming.}{}
+\req{PL-21}{Automated planning}{Activities, resources and materials shall be pre-filled from norms and templates.}{}
+\end{reqtable}
+
+\subsection{Review, status and output}
+\begin{reqtable}
+\req{PL-08}{Parallel multi-discipline input}{Several disciplines shall be able to review and complete the same work package in parallel.}{}
+\req{PL-12}{Package review}{Each work package shall pass a quality review before release.}{}
+\req{PL-13}{Package status}{The preparation status of each work package shall be visible to the team.}{}
+\req{PL-14}{Package output}{A work package shall be issued as an indexed document, digitally and in print.}{}
+\req{PL-19}{Transfer to SAP and Primavera P6}{Planning data and changes shall be transferred to SAP and Primavera P6.}{Realised through CN-02 and CN-09.}
+\req{PL-20}{Tender-ready documents}{Work package data shall be output as documents suitable for tendering.}{}
+\end{reqtable}
+
+\section{Estimating, budget and cost control (ES)}
+
+\subsection{Budget}
+\begin{reqtable}
+\req{ES-01}{Budget build-up}{The budget shall be developed in stages, from a rough order of magnitude through a parameter-based estimate to a definitive estimate.}{}
+\req{ES-02}{Budget versions}{Budget versions shall be stored and compared.}{}
+\req{ES-03}{Cost breakdown structure}{The budget shall follow a standard breakdown structure that is available as a template.}{}
+\req{ES-14}{Budget allocation}{The budget shall be allocated to the elements of the event.}{}
+\end{reqtable}
+
+\subsection{Estimating}
+\begin{reqtable}
+\req{ES-04}{Estimate per work package}{The cost of each work package shall be calculated from norms and rates.}{}
+\req{ES-05}{Cost data for estimating}{Estimates shall draw on maintained cost data.}{}
+\req{ES-12}{Indirect costs}{Indirect costs shall be calculated and shown separately.}{}
+\end{reqtable}
+
+\subsection{Cost control}
+\begin{reqtable}
+\req{ES-06}{Earned value}{Earned, planned and actual values shall be compared per work package and contractor.}{}
+\req{ES-07}{Actual costs from SAP}{Actual costs shall be taken from SAP and shown beside estimate and budget.}{}
+\req{ES-08}{Cost and manpower reporting}{Cost and headcount shall be reported daily during the event.}{}
+\req{ES-09}{Forecast at completion}{The final cost shall be forecast continuously during the event.}{}
+\req{ES-10}{Budget consumption}{The share of the budget used shall be visible at any time.}{}
+\req{ES-11}{Cost of field changes}{Approved changes shall be priced and included in the forecast.}{}
+\req{ES-15}{Performance indices}{Schedule and cost performance indices and milestone variance shall be calculated.}{}
+\req{ES-16}{Contractor timesheets}{Contractor hours shall be captured and validated against the work performed.}{}
+\end{reqtable}
+
+\subsection{Analysis and export}
+\begin{reqtable}
+\req{ES-13}{Cost benchmarking}{Costs shall be comparable across events and similar assets.}{}
+\req{ES-17}{Cost export}{Cost data shall be exportable in spreadsheet format.}{}
+\end{reqtable}
+
+\section{Contracting and tendering (CT)}
+
+\subsection{Tendering}
+\begin{reqtable}
+\req{CT-01}{Request for quotation from work packages}{A request for quotation shall be created from work packages once they reach a defined status.}{}
+\req{CT-02}{Standard bid format}{The owner shall define the format in which contractors return their bids.}{}
+\req{CT-03}{Multi-contractor request}{One request shall be sent to several contractors.}{}
+\req{CT-04}{Bid comparison}{Bids shall be compared by price and hours.}{}
+\req{CT-05}{Award to plan}{Prices and hours of the winning bid shall be taken over into the work packages.}{}
+\req{CT-06}{Request revisions}{Revisions of a request shall be managed and the changes highlighted.}{}
+\req{CT-08}{Tender documents}{Tender documents shall be produced for external contractors and for internal trades.}{}
+\end{reqtable}
+
+\subsection{Contracts and contractors}
+\begin{reqtable}
+\req{CT-07}{Contract management}{Contracts and commitments shall be tracked per contractor.}{}
+\req{CT-09}{Contractor management}{Credentials, site access, work areas and performance of contractors shall be managed.}{}
+\req{CT-10}{Contracting strategy}{The contracting and procurement strategy of the event shall be documented and tracked.}{}
+\req{CT-11}{Qualification tracking}{Qualifications of workers and operators shall be recorded and checked against job requirements.}{}
+\end{reqtable}
+
+\section{Materials and logistics (MT)}
+
+\subsection{Demand and procurement}
+\begin{reqtable}
+\req{MT-01}{Material request and tracking}{Materials shall be requested, approved and tracked with their status from SAP.}{}
+\req{MT-02}{Catalogue ordering}{Materials shall be selected from the SAP material masters to avoid free-text ordering.}{}
+\req{MT-03}{Purchasing from planning}{Purchase requisitions and purchase orders shall be raised from the planning screen.}{}
+\req{MT-04}{Bills of materials}{Bills of materials shall be maintained and linked to work packages.}{}
+\req{MT-05}{Expediting}{Long-lead items shall be flagged and followed up.}{}
+\req{MT-15}{Non-stock items}{Non-stock items shall be visible with their delivery status.}{}
+\end{reqtable}
+
+\subsection{Warehouse and kitting}
+\begin{reqtable}
+\req{MT-06}{Staging and kitting}{Materials shall be staged and kitted per job, with storage location and kit status.}{}
+\req{MT-07}{Custody tracking}{Each material shall be traceable from the bill of materials to installation.}{}
+\req{MT-09}{Material certificates}{Material certificates shall be stored and linked to the material.}{}
+\req{MT-11}{Event stock}{Stock held for the event shall be listed with quantities and inspection due dates.}{}
+\req{MT-16}{Surplus and returns}{Unused material shall be returned or written off in a recorded process.}{}
+\end{reqtable}
+
+\subsection{Readiness and views}
+\begin{reqtable}
+\req{MT-08}{Material readiness}{Material availability shall be shown against work readiness and the schedule lookahead.}{}
+\req{MT-12}{Material views}{Materials shall be viewed by contractor, phase and type.}{}
+\end{reqtable}
+
+\subsection{Tools and equipment}
+\begin{reqtable}
+\req{MT-10}{Tools and consumables}{Tools and consumables shall be managed, ordered and released like materials.}{}
+\req{MT-13}{Mobile equipment}{Cranes and other mobile equipment shall be planned and tracked.}{}
+\req{MT-14}{Location of parts and equipment}{Parts and equipment shall be locatable in the field.}{}
+\end{reqtable}
+
+\section{Scheduling (SH)}
+
+Primavera P6 is the scheduler. The requirements in this section describe what
+the suite needs around the schedule. Where P6 already performs a function, the
+note says so.
+
+\subsection{Role of the scheduler}
+\begin{reqtable}
+\req[n/a]{SH-01}{Built-in scheduler}{The suite shall contain its own scheduling engine.}{Not applicable: Primavera P6 is the scheduler.}
+\req[Must]{SH-02}{Primavera P6 as schedule master}{The suite shall treat Primavera P6 as the master of the schedule.}{Follows from the fixed decision on scheduling.}
+\req{SH-14}{Controlled access to the schedule}{It shall be possible to restrict which users and contractors can change the schedule in Primavera P6.}{}
+\end{reqtable}
+
+\subsection{Schedule analysis}
+\begin{reqtable}
+\req{SH-03}{Critical path}{The critical path shall be shown in the suite.}{Calculated in Primavera P6.}
+\req{SH-04}{Resource levelling}{Resource loading by trade and crew, and the result of levelling, shall be shown in the suite.}{Levelling is performed in Primavera P6.}
+\req{SH-07}{Schedule optimisation}{Conflicts between crews, equipment and permit windows shall be detected and a resolution proposed.}{Overlaps with AI-04.}
+\req{SH-08}{Duration risk analysis}{The duration of the event shall be analysed by simulation.}{Same function as AI-06.}
+\req{SH-09}{Dependencies and conflicts}{Dependencies shall be visualised and conflicts flagged.}{}
+\req{SH-17}{Area congestion}{Headcount per area shall be checked against limits and clashes flagged.}{}
+\end{reqtable}
+
+\subsection{Schedule structure}
+\begin{reqtable}
+\req{SH-05}{Calendars and shifts}{Calendars and shift patterns per contractor shall be consistent between the suite and Primavera P6.}{}
+\req{SH-13}{Detailed schedules}{Detailed schedules shall be created in the suite where needed.}{To be reconciled with Primavera P6 as schedule master.}
+\req{SH-15}{Milestones and phases}{Milestones, phases and lead times shall be defined and tracked.}{}
+\req{SH-18}{Tabular view}{The schedule shall be shown as a table as well as a Gantt chart.}{}
+\end{reqtable}
+
+\subsection{Baselines and tracking}
+\begin{reqtable}
+\req{SH-06}{Baselines and scenarios}{Baselines and scenarios shall be available in the suite for comparison.}{}
+\req{SH-10}{Schedule change log}{Changes to the schedule shall be logged.}{}
+\req{SH-11}{Shift lookahead}{A lookahead for the coming shifts shall be produced, for example for 36 hours.}{}
+\req{SH-12}{Progress curves}{Planned and actual progress shall be shown as S-curves.}{}
+\req{SH-16}{Schedule indicators}{Schedule indicators shall be configurable.}{}
+\end{reqtable}
+
+\section{Isolations, permits and safety (HS)}
+
+\subsection{Isolations and blinds}
+\begin{reqtable}
+\req{HS-01}{Central isolation planning}{Isolations shall be planned centrally, and conflicts between isolations and work identified.}{}
+\req{HS-02}{Blind lists}{Blind lists shall hold each blind point with its device and data.}{}
+\req{HS-03}{Use outside events}{Isolation data shall be usable for events and for routine maintenance.}{}
+\req{HS-04}{Digital release}{Blind lists, phases and single blinds shall be reviewed and released digitally.}{}
+\req{HS-05}{Logic checks}{The suite shall warn of illogical relations between blinds.}{}
+\req{HS-06}{Isolation effort in the plan}{Hours and lead times for isolations shall feed into planning and scheduling.}{}
+\req{HS-07}{Isolation status on drawings}{Isolation status shall be shown as colour coding on P\&IDs.}{}
+\req{HS-08}{Blind status in the field}{Blind status shall be updated on a mobile device at the blind point.}{}
+\req{HS-09}{Labels and tags}{Labels and tags shall be designed and printed from the suite.}{}
+\req{HS-21}{Checks on removal}{The removal of isolations shall include defined commissioning checks.}{}
+\end{reqtable}
+
+\subsection{Permit to work}
+\begin{reqtable}
+\req{HS-10}{Permit to work}{Permits shall be prepared and released in the suite or in a connected permit system.}{See CN-14.}
+\req{HS-11}{Permit configuration}{Permit workflows, layouts and authorisations shall be configurable.}{}
+\req{HS-12}{Combined permits}{Activities from several work packages shall be combined on one permit.}{}
+\req{HS-13}{Permit printing and scanning}{Permits shall be printed in bulk, and their status checked by scanning a code.}{Default for scanning: QR codes that contain a link; see IF-13.}
+\req{HS-14}{Permit status board}{Release and status of permits shall be shown on an overview.}{}
+\req{HS-23}{Gas test and confined space records}{Gas test and confined space records shall be attached to the permit.}{}
+\end{reqtable}
+
+\subsection{Safety management}
+\begin{reqtable}
+\req{HS-15}{Management of change}{Changes shall follow a configurable workflow with checklists and a complete record.}{}
+\req{HS-16}{Safety audits in the field}{Audits and observations shall be recorded on a mobile device.}{}
+\req{HS-17}{Process safety}{Process safety reviews, including the review before start-up, shall be planned and tracked.}{}
+\req{HS-18}{Safety indicators}{Safety indicators shall be shown on dashboards.}{}
+\req{HS-19}{Safeguarding}{Safeguarding measures shall be managed in the suite.}{Content to be defined.}
+\req{HS-20}{Clearance and radiation protection data}{Clearance and radiation protection data shall be shown with the job.}{Relevant for nuclear outages; candidate for removal.}
+\req{HS-22}{Incident reporting}{Incidents and near misses shall be recorded and followed up.}{}
+\end{reqtable}
+
+\section{Planning progress and readiness (PP)}
+
+\subsection{Preparation progress}
+\begin{reqtable}
+\req{PP-01}{Planning progress}{The share of work packages in each preparation status shall be reported.}{}
+\req{PP-02}{Preparation trend}{The trend of preparation progress shall be shown against the plan.}{}
+\req{PP-10}{Planner productivity}{The output of planning work shall be measured per planner or team.}{}
+\req{PP-12}{Status queries}{Planning, material and package status shall be queryable at any time.}{}
+\end{reqtable}
+
+\subsection{Readiness}
+\begin{reqtable}
+\req{PP-03}{Readiness check before start}{The completeness of planning shall be checked before the event starts.}{}
+\req{PP-04}{Readiness indicators}{Readiness indicators and milestones shall be tracked continuously.}{}
+\req{PP-06}{Deliverable tracking}{Deliverables shall be tracked per phase and owner.}{}
+\req{PP-11}{External assurance}{The suite shall support readiness reviews by external parties, including comparison with reference data.}{}
+\end{reqtable}
+
+\subsection{Status by topic}
+\begin{reqtable}
+\req{PP-05}{Planning-phase reports}{Standard reports shall be available for the preparation phase.}{}
+\req{PP-07}{Material readiness}{Material status shall be shown in the planning view.}{}
+\req{PP-08}{Tender status}{The status of requests for quotation shall be visible.}{}
+\req{PP-09}{Permit preparation status}{The number of prepared permits shall be shown against the number required.}{}
+\end{reqtable}
+
+% =====================================================================
+\chapter{Execution and completion}
+
+This chapter covers the work in the field during the event, and the quality
+and handover steps that end it.
+
+\section{Field execution with mobile devices (FX)}
+
+\subsection{Devices and capture}
+\begin{reqtable}
+\req{FX-03}{Capture from any device}{Field data shall be captured on phones, tablets, shared terminals and desktops.}{}
+\req[Must]{FX-04}{Offline capture}{Field data shall be captured without network coverage and synchronised later.}{Mandatory; see IF-04 and section~\ref{sec:offline}.}
+\req{FX-25}{Mobile platform coverage}{The field pages shall work in the standard browsers of the common mobile operating systems.}{Reworded for IM-04: no native apps.}
+\req{FX-26}{Devices for hazardous areas}{The mobile client shall run on devices approved for hazardous areas.}{Crews may work in Ex areas; see IF-04.}
+\end{reqtable}
+
+\subsection{Work execution}
+\begin{reqtable}
+\req{FX-01}{Task list}{Each user or crew shall see current and upcoming tasks on the device.}{}
+\req{FX-02}{Progress reporting}{Start, progress and completion of activities shall be reported from the field.}{}
+\req{FX-09}{Live task assignment}{Tasks shall be created and assigned during execution and appear on the device at once.}{}
+\req{FX-14}{Ready-to-start indicator}{The device shall show which jobs can start, based on permit, material and predecessor status.}{}
+\req{FX-16}{Live progress view}{Completions and delays reported from the field shall be visible to the control team immediately and passed to Primavera P6.}{}
+\req{FX-18}{Confirmations to SAP}{Confirmations entered on the device shall be posted to SAP.}{Realised through CN-02.}
+\req{FX-24}{Contractor reporting}{Contractors shall report directly in the suite.}{}
+\req{FX-27}{Time recording}{Hours shall be recorded against activities.}{}
+\end{reqtable}
+
+\subsection{Documents, forms and evidence}
+\begin{reqtable}
+\req{FX-05}{Photos}{Photos shall be taken, marked up and attached to the job.}{Taking and attaching photos needs no script. Markup needs a page script (IM-03).}
+\req{FX-06}{Documents on the device}{Drawings, pictures and specifications of the job shall be available on the device.}{}
+\req{FX-07}{Digital forms and checklists}{Configurable forms and checklists shall be completed on the device.}{}
+\req{FX-08}{Electronic signatures}{Forms shall be signed electronically by one or several persons.}{Hand-drawn signatures need a small page script (IM-03).}
+\req{FX-17}{Event log}{The suite shall record who did what and when.}{}
+\end{reqtable}
+
+\subsection{Communication and issues}
+\begin{reqtable}
+\req{FX-10}{Workforce communication}{Field and office shall be able to exchange messages related to a job.}{}
+\req{FX-11}{Issue and delay reporting}{Problems and delays shall be reported from the field and routed to supervisors, schedulers and the control centre.}{}
+\req{FX-12}{Following a job}{Users shall be alerted to changes on jobs they follow.}{}
+\req{FX-15}{Shift handover report}{A shift handover report shall be produced from the current status.}{}
+\req{FX-19}{Emergent work}{Additional work found in the field shall be entered on the device and passed to the scope process.}{See SC-13.}
+\end{reqtable}
+
+\subsection{Field status and location}
+\begin{reqtable}
+\req{FX-13}{Geolocation}{The location of work and, where permitted, of persons and equipment shall be shown.}{Subject to data protection and co-determination rules. Needs a small page script (IM-03).}
+\req{FX-20}{Isolation status}{Blind and isolation status shall be visible and updatable on the device.}{See HS-08.}
+\req{FX-21}{Scan to check}{Permit and job status shall be checked by scanning a code.}{Default: QR codes that contain a link; see IF-13.}
+\req{FX-22}{Material and kit status}{Kit availability shall be visible to the crew.}{}
+\end{reqtable}
+
+\subsection{Supervision}
+\begin{reqtable}
+\req{FX-23}{Productivity measurement}{Productive time shall be measured and reported.}{}
+\req{FX-28}{Supervisor overview}{Supervisors shall see the live status of all jobs in their area, across contractors.}{}
+\end{reqtable}
+
+\section{Quality, inspection and completions (QA)}
+
+\subsection{Quality control and inspection}
+\begin{reqtable}
+\req{QA-01}{Quality packages}{Quality checklists shall be defined per job and their completion tracked.}{}
+\req{QA-02}{Inspection planning}{Inspection jobs shall be planned and executed, and their findings recorded.}{}
+\req{QA-14}{Quality sign-off}{Quality sign-off shall be given digitally.}{}
+\end{reqtable}
+
+\subsection{Welding and flanges}
+\begin{reqtable}
+\req{QA-03}{Weld management}{Welds and requests for non-destructive examination shall be managed.}{}
+\req{QA-04}{Line inspection lists}{Line inspection summary lists shall be produced.}{}
+\req{QA-05}{Fabrication records}{Fabrication records shall be compiled digitally.}{}
+\req{QA-06}{Certificate linking}{Material certificates shall be linked to welds.}{}
+\req{QA-10}{Flange management}{Bolting data and tightening records shall be kept per flange connection.}{Uses MD-07.}
+\end{reqtable}
+
+\subsection{Completions and handover}
+\begin{reqtable}
+\req{QA-07}{Completions}{Completion, inspection and approval of planned work shall be tracked.}{}
+\req{QA-08}{Punch lists}{Punch items shall be recorded, assigned and tracked to closure.}{}
+\req{QA-09}{System handover}{The handover of systems to operations shall be tracked.}{}
+\req{QA-11}{Start-up readiness}{Readiness for start-up shall be tracked.}{}
+\req{QA-12}{Closure check}{Completeness shall be checked before the event is closed.}{}
+\req{QA-13}{Documentation control}{Close-out documents shall be version-controlled.}{}
+\end{reqtable}
+
+% =====================================================================
+\chapter{Control, learning and optimisation}
+
+This chapter covers reporting during the event, what is kept and learned after
+it, and automated assistance.
+
+\section{Reporting, dashboards and indicators (RP)}
+
+\subsection{Dashboards}
+\begin{reqtable}
+\req{RP-01}{Real-time dashboards}{Dashboards shall show the current status without manual updating.}{}
+\req{RP-02}{Configurable dashboards}{Users shall configure their own dashboard layouts.}{}
+\req{RP-12}{Early warnings}{Dashboards shall highlight deviations that need management attention.}{}
+\req{RP-13}{Multi-event overview}{Several events shall be reported together.}{}
+\req{RP-15}{Mobile dashboards}{Dashboards and reports shall be available on mobile devices.}{}
+\end{reqtable}
+
+\subsection{Indicators and progress}
+\begin{reqtable}
+\req{RP-03}{Indicator definition}{The customer shall be able to define its own indicators.}{}
+\req{RP-04}{Progress curve with forecast}{Baseline, actual and forecast progress shall be shown in one curve.}{}
+\req{RP-05}{Progress views}{Completed, delayed and outstanding work shall be listed.}{}
+\req{RP-06}{Resource performance}{Performance shall be reported by trade and contractor.}{}
+\end{reqtable}
+
+\subsection{Reports and export}
+\begin{reqtable}
+\req{RP-07}{Report design}{The customer shall be able to design its own report layouts.}{}
+\req{RP-08}{Scheduled reports}{Reports shall be produced on a schedule and on request.}{}
+\req{RP-09}{Automated reports}{Standard reports shall be generated without manual compilation.}{}
+\req{RP-10}{Report export}{Reports shall be exportable as spreadsheet and PDF.}{}
+\req{RP-11}{External reporting tools}{Data shall be available to external reporting and analysis tools.}{Same function as CN-16.}
+\req{RP-14}{Customer-built reports}{Reports shall be buildable with the customer's own reporting tools.}{Overlaps with RP-11.}
+\end{reqtable}
+
+\section{Close-out, lessons learned and benchmarking (CO)}
+
+\subsection{Close-out}
+\begin{reqtable}
+\req{CO-01}{Close-out report}{A close-out report shall be produced from the data of the event.}{}
+\req{CO-03}{Post-event review}{A structured review after the event shall be supported.}{}
+\req{CO-09}{Archive}{Data of completed events shall remain retrievable.}{}
+\end{reqtable}
+
+\subsection{Lessons learned and knowledge}
+\begin{reqtable}
+\req{CO-02}{Lessons learned}{Lessons shall be recorded and converted into tracked actions.}{}
+\req{CO-04}{Knowledge retention}{Plant and job data shall be kept for the next event.}{}
+\req{CO-08}{Feedback to estimates}{Actual results shall be used to update norms and estimates.}{}
+\end{reqtable}
+
+\subsection{Benchmarking and analysis}
+\begin{reqtable}
+\req{CO-05}{Internal benchmarking}{The customer's own events shall be comparable with each other.}{}
+\req{CO-06}{External benchmarking}{Results shall be comparable with external reference data.}{}
+\req{CO-07}{Post-event analysis}{Execution data shall be available for analysis after the event.}{}
+\end{reqtable}
+
+\section{Assistance and optimisation (AI)}
+
+\subsection{Assistance}
+\begin{reqtable}
+\req{AI-01}{Guided event set-up}{Default settings shall be proposed from the parameters of the event.}{}
+\req{AI-02}{Scope suggestions}{Scope items shall be proposed from SAP history and previous events.}{Same function as SC-17.}
+\req{AI-03}{Planning assistance}{Templates, norms and resources shall be proposed during planning.}{}
+\req{AI-09}{Handover summaries}{The content of shift handover reports shall be drafted automatically.}{}
+\end{reqtable}
+
+\subsection{Optimisation and forecasting}
+\begin{reqtable}
+\req{AI-04}{Schedule optimisation}{Improvements to the schedule shall be proposed under the given constraints.}{Results are applied in Primavera P6.}
+\req{AI-05}{Progress forecasting}{Progress shall be forecast with a stated confidence range.}{}
+\req{AI-06}{Duration simulation}{The duration of the event shall be simulated.}{Same function as SH-08.}
+\req{AI-08}{Process benchmarking}{Work-process data shall be analysed to benchmark performance.}{}
+\end{reqtable}
+
+\subsection{Control}
+\begin{reqtable}
+\req{AI-07}{Human decision}{Every automated proposal shall be accepted, changed or rejected by a person before it takes effect.}{}
+\end{reqtable}
+
+% =====================================================================
+\chapter{Delivery and commercial terms}
+
+The requirements in this chapter are addressed to the supplier or
+implementation partner, not to the software.
+
+\section{Onboarding, implementation and support (ON)}
+
+\subsection{Implementation}
+\begin{reqtable}
+\req{ON-01}{Implementation method}{The supplier shall follow a documented implementation method with a kick-off workshop, iterative configuration and defined review points.}{}
+\req{ON-02}{Process mapping}{The supplier shall map the site's existing STO process and configure the suite to it.}{}
+\req{ON-03}{Time to go-live}{The supplier shall state the typical duration from kick-off to productive use and commit to a plan.}{}
+\req{ON-04}{Pilot}{A pilot with limited scope shall be possible before full roll-out.}{}
+\req{ON-09}{Self-configuration}{The customer shall be able to change forms, workflows and lists without the supplier.}{}
+\req{ON-10}{Process template}{The suite shall be delivered with a ready-to-use STO phase model and workflows.}{}
+\req{ON-11}{Preloaded content}{The suite shall be delivered with starter content such as estimating norms, job templates and a risk catalogue.}{}
+\req{ON-12}{Initial data load}{Historic work lists and work packages shall be importable from spreadsheets and from the ERP system.}{}
+\req{ON-19}{Test environment}{A separate environment shall be available for testing and training.}{}
+\end{reqtable}
+
+\subsection{Training and documentation}
+\begin{reqtable}
+\req{ON-07}{Role-based training}{Training shall be provided separately for managers, key users and field workers.}{}
+\req{ON-08}{Field training effort}{A field worker shall be able to use the mobile client productively after a short introduction; the supplier shall state the time needed.}{}
+\req{ON-15}{Documentation}{User and administration documentation shall be provided and kept current.}{}
+\req{ON-20}{Training programme}{The supplier shall offer recurring training and a user community.}{}
+\end{reqtable}
+
+\subsection{Support and services}
+\begin{reqtable}
+\req{ON-05}{Named contact}{A named person shall be responsible for the customer throughout implementation.}{}
+\req{ON-06}{On-site support}{On-site support shall be available during implementation and during the event; the offer shall state whether it is included.}{}
+\req{ON-13}{Support hours}{Support hours and response times shall be defined in a service level agreement, including cover during events.}{}
+\req{ON-14}{Support channels}{Support shall be reachable by telephone and through a ticket system.}{}
+\req{ON-16}{Contractor provisioning}{Short-term contractor users shall be created in bulk and with time-limited accounts.}{}
+\req{ON-17}{Supplier staff}{The supplier shall be able to provide planners, cost engineers or reviewers alongside the suite, as an option.}{}
+\end{reqtable}
+
+\subsection{Exit}
+\begin{reqtable}
+\req{ON-18}{Offboarding}{At the end of the contract the customer shall receive all its data in a documented, open format.}{}
+\end{reqtable}
+
+\section{Licensing and commercial model (LI)}
+
+\subsection{Licence models}
+\begin{reqtable}
+\req{LI-01}{Site licence}{A licence per site with an unlimited number of users shall be offered.}{LI-01 to LI-04 are alternatives to be evaluated.}
+\req{LI-02}{Per-user licence}{A licence per named or concurrent user shall be offered.}{}
+\req{LI-03}{Event licence}{A licence for a single event shall be offered.}{}
+\req{LI-04}{Modular licensing}{Modules shall be licensable separately.}{}
+\req{LI-06}{Licence bundled with services}{The offer shall state whether the software can be supplied as part of a service engagement.}{}
+\req{LI-08}{Contractor users}{Contractor users shall be covered by the owner's licence.}{}
+\end{reqtable}
+
+\subsection{Terms}
+\begin{reqtable}
+\req{LI-05}{Minimum term}{The minimum contract term shall be stated.}{}
+\req{LI-07}{Price transparency}{Prices shall be stated in a published or binding price list.}{}
+\end{reqtable}
+
+% =====================================================================
+\chapter{Implementation}\label{ch:implementation}
+
+This chapter fixes how the suite is built and operated, and proposes the order
+in which it is built. Where a constraint of this chapter conflicts with a
+requirement of chapters 2 to 7, the constraint takes precedence. The affected
+requirements are listed in section~\ref{sec:impl-effects}.
+
+\section{Implementation constraints (IM)}
+
+\subsection{Technology}
+\begin{reqtable}
+\req[Must]{IM-01}{Rust}{The application code of the suite shall be written in Rust. Third-party open-source libraries may be included where they are useful, also when parts of them are written in another language.}{SQL, HTML, CSS and the page scripts of IM-03 are not affected.}
+\req[Must]{IM-02}{PostgreSQL}{PostgreSQL shall be the database of the suite. No other database product shall be required.}{}
+\req[Must]{IM-03}{Server-rendered web interface with htmx}{The user interface shall consist of web pages rendered on the server. htmx shall be the only client-side framework. Small page scripts in JavaScript are allowed where a function needs them. Larger client-side code is allowed for offline use and in optional modules.}{Offline use: IF-04, FX-04 and section~\ref{sec:offline}. Optional modules: IF-17.}
+\req[Must]{IM-04}{No native mobile apps}{There shall be no native apps for Android or iOS. Every function, including field execution, shall be reached through standard web pages in the browser of the device.}{}
+\end{reqtable}
+
+\subsection{Sizing and operation}
+\begin{reqtable}
+\req[Must]{IM-05}{User capacity}{The suite shall be sized for about 1,000 users in total and about 200 simultaneous users. The peak is expected during execution.}{Both figures are estimates.}
+\req[Must]{IM-06}{Dedicated machine}{The suite shall run on a single dedicated machine.}{IM-06 and IM-07 are the two supported forms of deployment.}
+\req[Must]{IM-07}{Docker image}{The suite shall be delivered as a Docker image that runs on a standard container host.}{}
+\end{reqtable}
+
+At this size one instance of the application and one database are enough.
+Clustering and load balancing are not required.
+
+\subsection{Structure}
+\begin{reqtable}
+\req[Must]{IM-08}{Independent components}{The suite shall be divided into components that can be developed, delivered and updated separately. Field execution shall be one of them. Optional modules shall be installable separately.}{See sections~\ref{sec:components} and~\ref{sec:milestones}.}
+\req[Must]{IM-09}{SAP connector for each installation}{The SAP connector shall keep a stable interface towards the rest of the suite and an adapter that is configured or built for the SAP landscape of each customer. No single SAP interface technology is prescribed.}{Every customer has its own infrastructure. The use of SAP's HTTP interfaces is a proposal; see section~\ref{sec:impl-effects}.}
+\end{reqtable}
+
+\section{Offline use}\label{sec:offline}
+
+Offline use is mandatory (\reqid{IF-04}, \reqid{FX-04}). Crews may work in
+hazardous (Ex) areas where no network connection can be assumed. The field
+pages therefore need a client that works without the server. It has four
+parts.
+
+\begin{itemize}
+  \item \textbf{Local storage.} The work a crew needs is stored on the device
+        before the crew enters the area.
+  \item \textbf{Capture.} Progress, forms, photos and findings are recorded on
+        the device.
+  \item \textbf{Synchronisation.} When the connection returns, the device
+        sends its changes to the server and receives what changed meanwhile.
+  \item \textbf{Conflict resolution.} Defined rules decide what happens when
+        the same object was changed on the device and on the server.
+\end{itemize}
+
+This client is larger client-side code in the sense of \reqid{IM-03} and
+belongs to the field execution component. Pages that are opened from a QR code
+have to be available offline as well.
+
+Four points of its design are open:
+
+\begin{itemize}
+  \item which data is taken offline, for example by crew, shift or area;
+  \item the conflict rules for each kind of object;
+  \item whether the client is written in JavaScript or in Rust compiled to
+        WebAssembly;
+  \item the storage limits of the browsers on the target devices, including
+        devices approved for Ex areas.
+\end{itemize}
+
+\section{Components}\label{sec:components}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{78mm}>{\raggedright\arraybackslash}p{30mm}@{}}
+\toprule
+{\small\sffamily\bfseries Component} & {\small\sffamily\bfseries Content} & {\small\sffamily\bfseries Sections}\\
+\midrule
+\endhead
+Core & Users, roles, audit trail, configuration, master data, page framework & AD, MD, IF\\\addlinespace[3pt]
+SAP connector & Reading from and writing to SAP; adapter for each customer installation & CN-01 to CN-04\\\addlinespace[3pt]
+Primavera P6 connector & Transfer to P6, dates and progress from P6, schedule views & CN-09, CN-10, SH\\\addlinespace[3pt]
+Event and scope & Event set-up, scope collection, approval, freeze & EV, SC\\\addlinespace[3pt]
+Work preparation & Work packages, materials, planning progress & PL, MT, PP\\\addlinespace[3pt]
+Cost and tendering & Budget, estimates, cost control, requests for quotation & ES, CT\\\addlinespace[3pt]
+Isolations and permits & Blind lists, permits, safety management & HS\\\addlinespace[3pt]
+Field execution & Mobile pages for crews and supervisors, offline client, completions and handover & FX, QA\\\addlinespace[3pt]
+Reporting and close-out & Dashboards, reports, lessons learned & RP, CO\\\addlinespace[3pt]
+Assistance & Proposals, forecasts, optimisation & AI\\\addlinespace[3pt]
+3D and 360-degree views (optional) & Viewer for 3D models and 360-degree imagery & IF-17, CN-26\\
+\bottomrule
+\end{longtable}
+
+\section{Milestones}\label{sec:milestones}
+
+The sequence below is a proposal. One point is given: field execution can be
+developed later or independently of the other components.
+
+\noindent
+\begin{tabular}{@{}p{10mm}>{\raggedright\arraybackslash}p{38mm}>{\raggedright\arraybackslash}p{72mm}>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+{\small\sffamily\bfseries No.} & {\small\sffamily\bfseries Milestone} & {\small\sffamily\bfseries Delivers} & {\small\sffamily\bfseries Needs}\\
+\midrule
+M1 & Foundation & Core component; deployment on a dedicated machine and as a Docker image; plant structure read from SAP & --\\\addlinespace[3pt]
+M2 & Scope & Event set-up and scope management up to the freeze; notifications and orders read from SAP & M1\\\addlinespace[3pt]
+M3 & Work preparation & Work packages, materials and planning progress; transfer to Primavera P6; write-back to SAP & M2\\\addlinespace[3pt]
+M4 & Cost and tendering & Budget, estimates, cost control, requests for quotation & M3\\\addlinespace[3pt]
+M5 & Isolations and permits & Blind lists, permits, safety management & M3\\\addlinespace[3pt]
+M6 & Reporting and close-out & Dashboards, reports, close-out, lessons learned & M3\\\addlinespace[3pt]
+M7 & Assistance & Proposals, forecasts, optimisation & M3\\\addlinespace[3pt]
+F & Field execution & Mobile pages for crews and supervisors; offline client with synchronisation; completions and handover & M1, M3\\\addlinespace[3pt]
+V & 3D and 360-degree views & Optional viewer module & M1\\
+\bottomrule
+\end{tabular}
+
+M4 to M7 do not depend on each other and can be reordered or run in parallel.
+V is optional and can be added at any time after M1.
+
+Field execution needs only the core and the interface through which work
+packages and their status are exchanged. Once that interface is fixed in M3,
+the component can be built at any later time, or by another team.
+
+\section{Effects on the requirements}\label{sec:impl-effects}
+
+The constraints change some requirements of chapters 2 to 7. The table lists
+them and says how each can be met.
+
+\begin{longtable}{@{}p{27mm}>{\raggedright\arraybackslash}p{61mm}>{\raggedright\arraybackslash}p{61mm}@{}}
+\toprule
+{\small\sffamily\bfseries Requirement} & {\small\sffamily\bfseries Effect} & {\small\sffamily\bfseries How it can be met}\\
+\midrule
+\endhead
+IF-01, IF-03 & Mandatory: the browser is the only client. & --\\\addlinespace[3pt]
+IF-02 & Not applicable: no native apps. & --\\\addlinespace[3pt]
+FX-25 & Reworded: the field pages run in the browser of the device. & --\\\addlinespace[3pt]
+AD-03, CN-25 & The suite is a stand-alone application and does not run inside SAP. & --\\\addlinespace[3pt]
+IF-04, FX-04 & Mandatory. Crews may work in Ex areas without a network connection. Needs a service worker, local storage, synchronisation and conflict resolution. & Larger client-side code, allowed by IM-03. Part of the field execution component; see section~\ref{sec:offline}.\\\addlinespace[3pt]
+IF-17, CN-26 & Optional module. Large client libraries are allowed in it. & A separate component that the rest of the suite does not need.\\\addlinespace[3pt]
+IF-13, FX-21, HS-13 & Default: QR codes that contain a link and are read with the camera of the device. No script is needed. & Options: hand-held scanners that type the code into a field; scanning inside the page with a script.\\\addlinespace[3pt]
+IF-12 & Push messages to a closed browser need a service worker. & A small page script and a service worker. E-mail needs neither.\\\addlinespace[3pt]
+FX-13 & Reading the position of the device needs a script. & A small page script.\\\addlinespace[3pt]
+IF-16, FX-05 & Drawing on an image needs a script. Taking and attaching photos does not. & A page script for markup. Status colours on drawings are rendered on the server.\\\addlinespace[3pt]
+FX-08 & A hand-drawn signature needs a script. & A small page script, or signing by confirmation with sign-in.\\\addlinespace[3pt]
+IF-18 & Pan and zoom need a script. & A plot plan rendered on the server, with a small page script.\\\addlinespace[3pt]
+IF-15 & Editing by drag and drop would need a larger script. & Not needed: the view is rendered on the server for display, and changes are made in Primavera P6.\\\addlinespace[3pt]
+CN-01 to CN-04 & No single SAP interface is prescribed. Every customer has its own SAP landscape, and the connector is adapted for each installation (IM-09). & Proposal: SAP's HTTP interfaces where they exist. Other routes, such as RFC, where the landscape of the customer requires them.\\\addlinespace[3pt]
+CN-09, CN-10 & The Java programming interface of Primavera P6 would add a Java runtime. & The web services of P6, or file exchange; depends on the P6 edition.\\
+\bottomrule
+\end{longtable}
+
+Live views such as \reqid{FX-09}, \reqid{FX-16} and \reqid{RP-01} are inside
+the constraints: htmx can refresh parts of a page at intervals or when the
+server sends an event.
+
+% =====================================================================
+\appendix
+
+\chapter{Source format for tool import}
+
+In the \LaTeX{} source of this document every requirement is one line of the
+form
+
+\begin{quote}
+\texttt{\textbackslash req[priority]\{ID\}\{title\}\{statement\}\{note\}}
+\end{quote}
+
+The priority is optional and defaults to \emph{Open}. The note may be empty.
+Chapter, section and subsection of a requirement are given by the headings
+above it. A requirements tool can therefore be filled by reading these lines
+and the three heading levels; no other part of the source carries requirement
+data. The implementation constraints of chapter~\ref{ch:implementation} use
+the same form.
+
+\listoftoc{lor}
+
+\end{document}

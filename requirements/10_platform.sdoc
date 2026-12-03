@@ -1,0 +1,543 @@
+[DOCUMENT]
+TITLE: Software Requirements: Platform and access
+UID: DOC-PLATFORM
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6). The source identifier of each
+item is given in SOURCE. All items are Draft: no priority or acceptance
+criterion is agreed yet.
+<<<
+
+[[SECTION]]
+TITLE: User interfaces and access
+
+[REQUIREMENT]
+UID: SRD-005
+STATUS: Draft
+KIND: Interface
+TITLE: Web browser client
+STATEMENT: The Service shall provide all its functions, including field execution, through web pages in a web browser without installing software on the device.
+RATIONALE: Fixed decision: no native mobile apps (IM-04). Native app IF-02 is not applicable.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-01, IM-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-006
+STATUS: Draft
+KIND: Interface
+TITLE: Mobile web interface
+STATEMENT: The Service shall provide its user interface on phones and tablets through the web browser of the device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-007
+STATUS: Draft
+KIND: Functional
+TITLE: Offline capture
+STATEMENT: While the Field Client has no network connection, the Service shall allow a User to record field data on the device.
+RATIONALE: Mandatory: Crews may work in hazardous areas without a network connection.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-04, FX-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-008
+STATUS: Draft
+KIND: Functional
+TITLE: Offline preparation
+STATEMENT: When a User prepares a device for offline use, the Service shall store on the device the data selected for offline use.
+RATIONALE: Part of the offline client described in the source, section Offline use.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-009
+STATUS: Draft
+KIND: Functional
+TITLE: Synchronisation
+STATEMENT: When the network connection of the Field Client returns, the Service shall synchronise the changes made on the device with the server.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-04, FX-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-010
+STATUS: Draft
+KIND: Functional
+TITLE: Offline conflict resolution
+STATEMENT: If an object was changed both on the device and on the server during an offline period, then the Service shall resolve the conflict by the conflict rule defined for that kind of object.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-011
+STATUS: Draft
+KIND: Functional
+TITLE: Offline pages from QR codes
+STATEMENT: While the Field Client has no network connection, the Service shall display the pages opened from a QR code for the data stored on the device.
+RATIONALE: Source, section Offline use: pages opened from a QR code have to be available offline.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-012
+STATUS: Draft
+KIND: Functional
+TITLE: Field and office parity
+STATEMENT: The Service shall provide every function used in the field on mobile devices with the same behaviour as on desktop devices.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-013
+STATUS: Draft
+KIND: Functional
+TITLE: Control-room display
+STATEMENT: The Service shall provide large-screen views of scheduled and running work for control rooms.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-014
+STATUS: Draft
+KIND: Functional
+TITLE: Unattended display mode
+STATEMENT: While a control-room display is in unattended mode, the Service shall rotate through a configured set of views.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-015
+STATUS: Draft
+KIND: Functional
+TITLE: Role-based views
+STATEMENT: The Service shall show each User only the data and functions permitted to the User's Roles.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-016
+STATUS: Draft
+KIND: Functional
+TITLE: Stored view settings per Role
+STATEMENT: The Service shall store filters, sorting and layout of views per Role.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-017
+STATUS: Draft
+KIND: Functional
+TITLE: Personal start page
+STATEMENT: The Service shall show each User a start page with the User's own tasks, action items and Events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-018
+STATUS: Draft
+KIND: Functional
+TITLE: Contractor access
+STATEMENT: The Service shall allow a User of a Contractor without an account in SAP to work in the Service, restricted to the scope of that Contractor.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-019
+STATUS: Draft
+KIND: Functional
+TITLE: Concurrent editing
+STATEMENT: If several Users edit the same object at the same time, then the Service shall preserve the changes of every User.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-20
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-020
+STATUS: Draft
+KIND: Functional
+TITLE: Localisation
+STATEMENT: The Service shall present user interface texts, field names, messages and document templates in the language selected by each User.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-021
+STATUS: Draft
+KIND: Quality
+TITLE: Accessibility
+STATEMENT: The user interface of the Service shall conform to WCAG 2.1 level AA.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-022
+STATUS: Draft
+KIND: Functional
+TITLE: Subscriptions
+STATEMENT: The Service shall allow a User to subscribe to an object.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-12, FX-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-023
+STATUS: Draft
+KIND: Functional
+TITLE: Change notifications
+STATEMENT: When a subscribed object is changed, the Service shall notify the Users subscribed to it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-12, FX-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-024
+STATUS: Draft
+KIND: Functional
+TITLE: Deviation notifications
+STATEMENT: When a configured deviation occurs on a subscribed object, the Service shall notify the Users subscribed to it.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-025
+STATUS: Draft
+KIND: Functional
+TITLE: Notification channels
+STATEMENT: The Service shall deliver notifications by e-mail and by mobile push message.
+RATIONALE: Push messages to a closed browser need a service worker (IM-03).
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-026
+STATUS: Draft
+KIND: Functional
+TITLE: In-app guidance
+STATEMENT: The Service shall show guidance for the current process step on the pages of that step.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-19
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-027
+STATUS: Draft
+KIND: Functional
+TITLE: Code scanning
+STATEMENT: When a User scans a barcode or QR code that identifies a record, the Service shall open that record with its status.
+RATIONALE: Default: QR codes that contain a link, read with the camera of the device. Hand-held scanners and scanning inside the page are options.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-13, FX-21, HS-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-028
+STATUS: Draft
+KIND: Functional
+TITLE: Print output
+STATEMENT: The Service shall print lists and labels.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-029
+STATUS: Draft
+KIND: Functional
+TITLE: Bulk printing
+STATEMENT: The Service shall print all items of a filtered selection in one print job.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-030
+STATUS: Draft
+KIND: Functional
+TITLE: Gantt and grid view
+STATEMENT: The Service shall display Activities in a Gantt view and in a grid view.
+RATIONALE: P6 remains the schedule master; this view is for display and review.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-15, SH-18
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-031
+STATUS: Draft
+KIND: Functional
+TITLE: Drawing viewer
+STATEMENT: The Service shall display drawings, P&IDs and photos.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-032
+STATUS: Draft
+KIND: Functional
+TITLE: Markup
+STATEMENT: The Service shall allow a User to mark up drawings, P&IDs and photos.
+RATIONALE: Markup needs a page script (IM-03).
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-16, FX-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-033
+STATUS: Draft
+KIND: Functional
+TITLE: Status on drawings
+STATEMENT: The Service shall show the status of objects as colour coding on drawings.
+RATIONALE: Status colours are rendered on the server.
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-034
+STATUS: Draft
+KIND: Functional
+TITLE: Visual plant navigation
+STATEMENT: Where the 3D viewer module is installed, the Service shall link Jobs to objects in 3D models, 360-degree imagery or a digital twin.
+RATIONALE: Optional module. Large client libraries are allowed in it (IM-03).
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-17
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[REQUIREMENT]
+UID: SRD-035
+STATUS: Draft
+KIND: Functional
+TITLE: Map view
+STATEMENT: The Service shall show Jobs, resources and equipment on a map or plot plan of the plant.
+RATIONALE: Pan and zoom need a small page script (IM-03).
+SOURCE: docs/ideas/sto-suite-requirements.tex: IF-18, FX-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-003
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Administration and security
+
+[REQUIREMENT]
+UID: SRD-036
+STATUS: Draft
+KIND: Constraint
+TITLE: Deployment in the SAP landscape
+STATEMENT: The Service shall run inside the SAP landscape of the customer or on the SAP extension platform.
+RATIONALE: Marked Review in the source: in doubt because the suite is a stand-alone application (IM-01, IM-06, IM-07).
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-037
+STATUS: Draft
+KIND: Functional
+TITLE: Central updates
+STATEMENT: When the Service is updated, the Service shall serve the new version to all Users without any action on client devices.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-038
+STATUS: Draft
+KIND: Functional
+TITLE: Role-based access control
+STATEMENT: The Service shall grant access to data and functions only through permissions assigned to Roles.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-039
+STATUS: Draft
+KIND: Functional
+TITLE: Roles per Event
+STATEMENT: The Service shall allow the assignment of different Roles to a User per Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-040
+STATUS: Draft
+KIND: Interface
+TITLE: Single sign-on
+STATEMENT: The Service shall authenticate Users through the corporate identity provider by single sign-on.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-06, CN-20
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-041
+STATUS: Draft
+KIND: Functional
+TITLE: Multi-factor authentication
+STATEMENT: The Service shall support multi-factor authentication of Users.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-042
+STATUS: Draft
+KIND: Functional
+TITLE: Enforced multi-factor authentication
+STATEMENT: The Service shall allow an Administrator to make multi-factor authentication mandatory.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-043
+STATUS: Draft
+KIND: Functional
+TITLE: User administration
+STATEMENT: The Service shall allow an Administrator to create, change and deactivate Users.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-044
+STATUS: Draft
+KIND: Functional
+TITLE: Usage per User
+STATEMENT: The Service shall show an Administrator the usage of the Service per User.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-045
+STATUS: Draft
+KIND: Functional
+TITLE: Audit trail
+STATEMENT: When a record is changed, the Service shall log the User, the time and the previous value of the change.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-08, FX-17
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-046
+STATUS: Draft
+KIND: Quality
+TITLE: Encryption in transit
+STATEMENT: The Service shall encrypt all network traffic between clients and the server.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-047
+STATUS: Draft
+KIND: Quality
+TITLE: Encryption at rest
+STATEMENT: The Service shall store its data encrypted at rest.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-048
+STATUS: Draft
+KIND: Functional
+TITLE: Backup and restore
+STATEMENT: The Service shall allow an Operator to restore all data of the Service from a backup.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-049
+STATUS: Draft
+KIND: Constraint
+TITLE: Data isolation
+STATEMENT: The Service shall keep the data of each customer separate from the data of every other customer.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[REQUIREMENT]
+UID: SRD-050
+STATUS: Draft
+KIND: Functional
+TITLE: Workflow configuration
+STATEMENT: The Service shall allow an Administrator to change workflows without programming.
+SOURCE: docs/ideas/sto-suite-requirements.tex: AD-13, ON-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[[/SECTION]]

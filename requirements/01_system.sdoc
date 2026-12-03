@@ -38,3 +38,168 @@ STATEMENT: The Service shall take all deployment-specific settings from its envi
 RATIONALE: The same build artefact must run in every environment.
 
 [[/SECTION]]
+
+[[SECTION]]
+TITLE: STO suite
+
+[REQUIREMENT]
+UID: SYS-003
+STATUS: Draft
+KIND: Functional
+TITLE: Access through the browser
+STATEMENT: The Service shall give Users access to its functions through a web browser on office and mobile devices.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section User interfaces and access (IF)
+
+[REQUIREMENT]
+UID: SYS-004
+STATUS: Draft
+KIND: Functional
+TITLE: Protected and administrable operation
+STATEMENT: The Service shall protect its data against unauthorised access and unauthorised change.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Administration and security (AD)
+
+[REQUIREMENT]
+UID: SYS-005
+STATUS: Draft
+KIND: Interface
+TITLE: Exchange with SAP, P6 and plant systems
+STATEMENT: The Service shall exchange data with SAP, P6 and the other systems of the plant.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Connectors and data exchange (CN)
+
+[REQUIREMENT]
+UID: SYS-006
+STATUS: Draft
+KIND: Functional
+TITLE: Reusable plant data and libraries
+STATEMENT: The Service shall hold the plant data and planning libraries that Events reuse.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Master data and libraries (MD)
+
+[REQUIREMENT]
+UID: SYS-007
+STATUS: Draft
+KIND: Functional
+TITLE: Event definition and governance
+STATEMENT: The Service shall support the definition, long-range planning and governance of Events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Event set-up and long-range planning (EV)
+
+[REQUIREMENT]
+UID: SYS-008
+STATUS: Draft
+KIND: Functional
+TITLE: Controlled scope
+STATEMENT: The Service shall manage the scope of an Event from collection to Scope Freeze and change control.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Scope management (SC)
+
+[REQUIREMENT]
+UID: SYS-009
+STATUS: Draft
+KIND: Functional
+TITLE: Prepared work
+STATEMENT: The Service shall support the preparation of approved scope as Work Packages.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Work planning and work packages (PL)
+
+[REQUIREMENT]
+UID: SYS-010
+STATUS: Draft
+KIND: Functional
+TITLE: Cost under control
+STATEMENT: The Service shall support estimating, budgeting and cost control of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Estimating, budget and cost control (ES)
+
+[REQUIREMENT]
+UID: SYS-011
+STATUS: Draft
+KIND: Functional
+TITLE: Tendering and contractor management
+STATEMENT: The Service shall support tendering and contractor management for an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Contracting and tendering (CT)
+
+[REQUIREMENT]
+UID: SYS-012
+STATUS: Draft
+KIND: Functional
+TITLE: Material provision
+STATEMENT: The Service shall support the provision of materials, tools and equipment for an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Materials and logistics (MT)
+
+[REQUIREMENT]
+UID: SYS-013
+STATUS: Draft
+KIND: Functional
+TITLE: Scheduling around P6
+STATEMENT: The Service shall support the scheduling of Events with P6 as the master of the schedule.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Scheduling (SH)
+
+[REQUIREMENT]
+UID: SYS-014
+STATUS: Draft
+KIND: Functional
+TITLE: Safe work
+STATEMENT: The Service shall support isolation, permit to work and safety management for Events.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Isolations, permits and safety (HS)
+
+[REQUIREMENT]
+UID: SYS-015
+STATUS: Draft
+KIND: Functional
+TITLE: Visible readiness
+STATEMENT: The Service shall show the progress of preparation and the readiness of an Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Planning progress and readiness (PP)
+
+[REQUIREMENT]
+UID: SYS-016
+STATUS: Draft
+KIND: Functional
+TITLE: Field execution
+STATEMENT: The Service shall support the execution of work in the field, also without a network connection.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Field execution with mobile devices (FX)
+
+[REQUIREMENT]
+UID: SYS-017
+STATUS: Draft
+KIND: Functional
+TITLE: Quality and handover
+STATEMENT: The Service shall support quality control, inspection and handover of completed work.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Quality, inspection and completions (QA)
+
+[REQUIREMENT]
+UID: SYS-018
+STATUS: Draft
+KIND: Functional
+TITLE: Status reporting
+STATEMENT: The Service shall report the status of Events to Users.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Reporting, dashboards and indicators (RP)
+
+[REQUIREMENT]
+UID: SYS-019
+STATUS: Draft
+KIND: Functional
+TITLE: Learning from Events
+STATEMENT: The Service shall retain the results of completed Events for close-out, learning and comparison.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Close-out, lessons learned and benchmarking (CO)
+
+[REQUIREMENT]
+UID: SYS-020
+STATUS: Draft
+KIND: Functional
+TITLE: Assisted decisions
+STATEMENT: The Service shall propose plans, forecasts and optimisations for decision by a person.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Assistance and optimisation (AI)
+
+[REQUIREMENT]
+UID: SYS-021
+STATUS: Draft
+KIND: Functional
+TITLE: Ready for use at a new site
+STATEMENT: The Service shall be ready for productive use at a new site with predefined process content and imported data.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Onboarding (ON)
+
+[REQUIREMENT]
+UID: SYS-022
+STATUS: Draft
+KIND: Constraint
+TITLE: Technology and sizing constraints
+STATEMENT: The Service shall be built and operated within the technology and sizing decisions of the project.
+SOURCE: docs/ideas/sto-suite-requirements.tex: section Implementation constraints (IM)
+
+[[/SECTION]]

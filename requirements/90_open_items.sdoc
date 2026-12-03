@@ -31,3 +31,403 @@ STATEMENT: Which external systems must be reachable before the Service reports r
 RELATIONS:
 - TYPE: Parent
   VALUE: SRD-004
+
+[QUESTION]
+UID: QST-002
+STATUS: Open
+TITLE: Who operates the Service?
+STATEMENT: Does the Owner or a supplier operate the Service in production (source AD-01, AD-02)?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-004
+
+[QUESTION]
+UID: QST-003
+STATUS: Open
+TITLE: SAP landscape per installation
+STATEMENT: Which SAP release, deployment and interfaces does each customer installation use, and which adapter does that require?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-051
+- TYPE: Parent
+  VALUE: SRD-052
+- TYPE: Parent
+  VALUE: SRD-053
+- TYPE: Parent
+  VALUE: SRD-054
+- TYPE: Parent
+  VALUE: SRD-055
+- TYPE: Parent
+  VALUE: SRD-056
+- TYPE: Parent
+  VALUE: SRD-057
+- TYPE: Parent
+  VALUE: SRD-336
+- TYPE: Parent
+  VALUE: SRD-337
+
+[QUESTION]
+UID: QST-004
+STATUS: Open
+TITLE: Are connectors to systems other than SAP and P6 needed?
+STATEMENT: The source marks these items Review: in doubt because SAP is the ERP system and P6 the scheduler. Confirm or set them Obsolete.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-036
+- TYPE: Parent
+  VALUE: SRD-061
+- TYPE: Parent
+  VALUE: SRD-062
+- TYPE: Parent
+  VALUE: SRD-063
+- TYPE: Parent
+  VALUE: SRD-064
+- TYPE: Parent
+  VALUE: SRD-065
+
+[QUESTION]
+UID: QST-005
+STATUS: Open
+TITLE: Which P6 edition and interfaces?
+STATEMENT: Which edition of P6 is in use, and which of its interfaces (web services, file exchange) may the Service call?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-058
+- TYPE: Parent
+  VALUE: SRD-059
+- TYPE: Parent
+  VALUE: SRD-060
+
+[QUESTION]
+UID: QST-006
+STATUS: Open
+TITLE: Which data is taken offline?
+STATEMENT: Is the data for offline use selected by Crew, by shift, by area or otherwise?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-007
+- TYPE: Parent
+  VALUE: SRD-008
+- TYPE: Parent
+  VALUE: SRD-009
+- TYPE: Parent
+  VALUE: SRD-010
+- TYPE: Parent
+  VALUE: SRD-011
+
+[QUESTION]
+UID: QST-007
+STATUS: Open
+TITLE: Offline conflict rules
+STATEMENT: What is the conflict rule for each kind of object changed both on a device and on the server?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-007
+- TYPE: Parent
+  VALUE: SRD-008
+- TYPE: Parent
+  VALUE: SRD-009
+- TYPE: Parent
+  VALUE: SRD-010
+- TYPE: Parent
+  VALUE: SRD-011
+
+[QUESTION]
+UID: QST-008
+STATUS: Open
+TITLE: Offline client technology
+STATEMENT: Is the offline client written in JavaScript or in Rust compiled to WebAssembly? This is a design question for docs/decisions.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-007
+- TYPE: Parent
+  VALUE: SRD-008
+- TYPE: Parent
+  VALUE: SRD-009
+- TYPE: Parent
+  VALUE: SRD-010
+- TYPE: Parent
+  VALUE: SRD-011
+
+[QUESTION]
+UID: QST-009
+STATUS: Open
+TITLE: Device storage limits
+STATEMENT: What are the browser storage limits of the target devices, including devices approved for hazardous areas?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-007
+- TYPE: Parent
+  VALUE: SRD-008
+- TYPE: Parent
+  VALUE: SRD-009
+- TYPE: Parent
+  VALUE: SRD-010
+- TYPE: Parent
+  VALUE: SRD-011
+- TYPE: Parent
+  VALUE: SRD-254
+
+[QUESTION]
+UID: QST-010
+STATUS: Open
+TITLE: Which devices for hazardous areas?
+STATEMENT: Which device models approved for hazardous areas must the Field Client support?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-254
+
+[QUESTION]
+UID: QST-011
+STATUS: Open
+TITLE: Which browsers and versions?
+STATEMENT: Which browsers and minimum versions must the Service support on desktop and mobile devices?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-005
+- TYPE: Parent
+  VALUE: SRD-006
+- TYPE: Parent
+  VALUE: SRD-253
+
+[QUESTION]
+UID: QST-012
+STATUS: Open
+TITLE: Which languages?
+STATEMENT: Which user interface languages are required at first release?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-020
+
+[QUESTION]
+UID: QST-013
+STATUS: Open
+TITLE: Performance targets
+STATEMENT: What response time must the Service meet at 200 simultaneous Users (for example a percentile of page loads within a stated time)?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-330
+
+[QUESTION]
+UID: QST-014
+STATUS: Open
+TITLE: Backup and availability targets
+STATEMENT: What recovery point objective, recovery time objective and availability must the Service meet?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-048
+
+[QUESTION]
+UID: QST-015
+STATUS: Open
+TITLE: Emergency outage set-up
+STATEMENT: What is the target time to set up an unplanned Event, and which process steps does the reduced process omit?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-103
+
+[QUESTION]
+UID: QST-016
+STATUS: Open
+TITLE: Content of safeguarding
+STATEMENT: What does managing safeguarding measures include? The source says the content is to be defined.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-238
+
+[QUESTION]
+UID: QST-017
+STATUS: Open
+TITLE: Is radiation protection data in scope?
+STATEMENT: The source names it relevant for nuclear outages and a candidate for removal. Keep it or set it Obsolete?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-239
+
+[QUESTION]
+UID: QST-018
+STATUS: Open
+TITLE: Location tracking of persons
+STATEMENT: Under which data protection and co-determination rules may the location of persons be shown?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-035
+- TYPE: Parent
+  VALUE: SRD-269
+
+[QUESTION]
+UID: QST-019
+STATUS: Open
+TITLE: Reconcile detailed schedules with P6
+STATEMENT: How do detailed schedules created in the Service relate to P6 as the schedule master?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-210
+
+[QUESTION]
+UID: QST-020
+STATUS: Open
+TITLE: Schedule access control
+STATEMENT: Is restricting changes in P6 a function of the Service or a permission setting in P6?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-201
+
+[QUESTION]
+UID: QST-021
+STATUS: Open
+TITLE: Which legacy desktop databases?
+STATEMENT: Which legacy desktop databases must be read, and only for migration?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-082
+
+[QUESTION]
+UID: QST-022
+STATUS: Open
+TITLE: Which capital project systems?
+STATEMENT: Which systems for capital projects must the Service exchange data with?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-070
+
+[QUESTION]
+UID: QST-023
+STATUS: Open
+TITLE: Source of equipment and sensor data
+STATEMENT: From which system (for example a process historian) does the Service read equipment and sensor data?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-071
+
+[QUESTION]
+UID: QST-024
+STATUS: Open
+TITLE: Source of external reference data
+STATEMENT: Where does the external reference data for readiness reviews and benchmarking come from?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-248
+- TYPE: Parent
+  VALUE: SRD-310
+
+[QUESTION]
+UID: QST-025
+STATUS: Open
+TITLE: What are the main objects?
+STATEMENT: Which objects count as main objects for import, export and the programming interface?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-073
+- TYPE: Parent
+  VALUE: SRD-074
+- TYPE: Parent
+  VALUE: SRD-075
+- TYPE: Parent
+  VALUE: SRD-078
+- TYPE: Parent
+  VALUE: SRD-079
+
+[QUESTION]
+UID: QST-026
+STATUS: Open
+TITLE: Identity provider protocol
+STATEMENT: Which protocol does the corporate identity provider offer for single sign-on?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-040
+
+[QUESTION]
+UID: QST-027
+STATUS: Open
+TITLE: Blind logic rules
+STATEMENT: Which relations between Blinds count as illogical?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-222
+
+[QUESTION]
+UID: QST-028
+STATUS: Open
+TITLE: Measure of productivity
+STATEMENT: How are productive time of Crews and planning output per Planner defined and measured?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-271
+- TYPE: Parent
+  VALUE: SRD-243
+
+[QUESTION]
+UID: QST-029
+STATUS: Open
+TITLE: Permits in the Service or external?
+STATEMENT: Are Permits prepared and released in the Service, or shown from a connected permit-to-work system, or both?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-228
+- TYPE: Parent
+  VALUE: SRD-066
+
+[QUESTION]
+UID: QST-030
+STATUS: Open
+TITLE: Latency of live views
+STATEMENT: Within what time must task assignments and field reports appear on other devices and Dashboards?
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-257
+- TYPE: Parent
+  VALUE: SRD-259
+- TYPE: Parent
+  VALUE: SRD-260
+- TYPE: Parent
+  VALUE: SRD-288
+
+[ASSUMPTION]
+UID: ASM-002
+STATUS: Open
+TITLE: Accessibility standard
+STATEMENT: WCAG 2.1 level AA is the accessibility standard. The source gives it as an example only.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-021
+
+[ASSUMPTION]
+UID: ASM-003
+STATUS: Open
+TITLE: Flange standards
+STATEMENT: DIN EN 1591-4 and VDI 2775 are the applicable standards for flange connection data. The source gives them as examples.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-086
+
+[ASSUMPTION]
+UID: ASM-004
+STATUS: Open
+TITLE: Default lookahead period
+STATEMENT: The default lookahead period is 36 hours. The source gives this value as an example.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-214
+
+[ASSUMPTION]
+UID: ASM-005
+STATUS: Open
+TITLE: One customer per installation
+STATEMENT: Each installation of the Service serves exactly one customer.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-049
+
+[ASSUMPTION]
+UID: ASM-006
+STATUS: Open
+TITLE: Job equals Work Package in the field
+STATEMENT: The source uses job for a Work Package or Activity as executed in the field.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRD-034
+- TYPE: Parent
+  VALUE: SRD-035
+- TYPE: Parent
+  VALUE: SRD-258

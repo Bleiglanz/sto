@@ -1,0 +1,427 @@
+[DOCUMENT]
+TITLE: Software Requirements: Execution and completion
+UID: DOC-EXECUTION
+OPTIONS:
+  VIEW_STYLE: Table
+
+[GRAMMAR]
+IMPORT_FROM_FILE: grammar.sgra
+
+[TEXT]
+STATEMENT: >>>
+Drafted from docs/ideas/sto-suite-requirements.tex (Draft 0.6). The source identifier of each
+item is given in SOURCE. All items are Draft: no priority or acceptance
+criterion is agreed yet.
+<<<
+
+[[SECTION]]
+TITLE: Field execution with mobile devices
+
+[REQUIREMENT]
+UID: SRD-252
+STATUS: Draft
+KIND: Functional
+TITLE: Capture from any device
+STATEMENT: The Service shall allow a User to record field data on phones, tablets, shared terminals and desktop computers.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-253
+STATUS: Draft
+KIND: Constraint
+TITLE: Mobile platform coverage
+STATEMENT: The Service shall run its Field Client in the default web browser of Android and iOS devices.
+RATIONALE: Reworded for IM-04: no native apps.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-25
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-254
+STATUS: Draft
+KIND: Constraint
+TITLE: Devices for hazardous areas
+STATEMENT: The Service shall run its Field Client on devices approved for hazardous areas.
+RATIONALE: Crews may work in hazardous areas; see SRD-007.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-26
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-255
+STATUS: Draft
+KIND: Functional
+TITLE: Task list
+STATEMENT: The Service shall show each User and each Crew their current and upcoming tasks on the device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-256
+STATUS: Draft
+KIND: Functional
+TITLE: Progress reporting
+STATEMENT: The Service shall allow a User to report start, progress and completion of Activities from the field.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-257
+STATUS: Draft
+KIND: Functional
+TITLE: Live task assignment
+STATEMENT: When a task is assigned during execution, the Service shall show it on the device of the assignee.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-258
+STATUS: Draft
+KIND: Functional
+TITLE: Ready-to-start indicator
+STATEMENT: The Service shall show which Jobs are ready to start, based on Permit, material and predecessor status.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-259
+STATUS: Draft
+KIND: Functional
+TITLE: Live progress view
+STATEMENT: When a completion or delay is reported from the field, the Service shall show it to the control team without a manual page refresh.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-260
+STATUS: Draft
+KIND: Interface
+TITLE: Field progress to P6
+STATEMENT: The Service shall transfer progress reported from the field to P6.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-261
+STATUS: Draft
+KIND: Functional
+TITLE: Contractor reporting
+STATEMENT: The Service shall allow a Contractor to report progress directly in the Service.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-24
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-262
+STATUS: Draft
+KIND: Functional
+TITLE: Photos
+STATEMENT: The Service shall allow a User to take photos on the device and attach them to a Job.
+RATIONALE: Taking and attaching photos needs no script.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-263
+STATUS: Draft
+KIND: Functional
+TITLE: Documents on the device
+STATEMENT: The Service shall show the drawings, pictures and specifications of a Job on the device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-264
+STATUS: Draft
+KIND: Functional
+TITLE: Digital forms and checklists
+STATEMENT: The Service shall allow a User to complete configurable forms and checklists on the device.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-265
+STATUS: Draft
+KIND: Functional
+TITLE: Electronic signatures
+STATEMENT: The Service shall allow one or several persons to sign a form electronically.
+RATIONALE: Hand-drawn signatures need a small page script (IM-03); signing by confirmation after sign-in is the alternative.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-266
+STATUS: Draft
+KIND: Functional
+TITLE: Workforce communication
+STATEMENT: The Service shall allow field and office Users to exchange messages related to a Job.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-267
+STATUS: Draft
+KIND: Functional
+TITLE: Issue and delay reporting
+STATEMENT: When a problem or delay is reported from the field, the Service shall route it to the responsible Supervisor, scheduler and control centre.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-268
+STATUS: Draft
+KIND: Functional
+TITLE: Shift handover report
+STATEMENT: The Service shall produce a shift handover report from the current status of the Jobs.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-15
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-269
+STATUS: Draft
+KIND: Functional
+TITLE: Location of persons and equipment
+STATEMENT: Where location tracking is enabled, the Service shall show the location of persons and equipment.
+RATIONALE: Subject to data protection and co-determination rules. Needs a small page script (IM-03).
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-270
+STATUS: Draft
+KIND: Functional
+TITLE: Material and kit status
+STATEMENT: The Service shall show the kit status of a Job to the Crew.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-22
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-271
+STATUS: Draft
+KIND: Functional
+TITLE: Productivity measurement
+STATEMENT: The Service shall report the productive time of Crews.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-23
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[REQUIREMENT]
+UID: SRD-272
+STATUS: Draft
+KIND: Functional
+TITLE: Supervisor overview
+STATEMENT: The Service shall show a Supervisor the live status of all Jobs in the area of the Supervisor across all Contractors.
+SOURCE: docs/ideas/sto-suite-requirements.tex: FX-28
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-016
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Quality, inspection and completions
+
+[REQUIREMENT]
+UID: SRD-273
+STATUS: Draft
+KIND: Functional
+TITLE: Quality packages
+STATEMENT: The Service shall track the completion of the quality checklists defined per Job.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-01
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-274
+STATUS: Draft
+KIND: Functional
+TITLE: Inspection planning
+STATEMENT: The Service shall plan inspection Jobs and record their findings.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-02
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-275
+STATUS: Draft
+KIND: Functional
+TITLE: Quality sign-off
+STATEMENT: The Service shall record quality sign-off as an electronic signature.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-14
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-276
+STATUS: Draft
+KIND: Functional
+TITLE: Weld records
+STATEMENT: The Service shall hold a record per weld.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-277
+STATUS: Draft
+KIND: Functional
+TITLE: Examination requests
+STATEMENT: The Service shall track requests for non-destructive examination of welds.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-03
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-278
+STATUS: Draft
+KIND: Functional
+TITLE: Line inspection lists
+STATEMENT: The Service shall produce line inspection summary lists.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-04
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-279
+STATUS: Draft
+KIND: Functional
+TITLE: Fabrication records
+STATEMENT: The Service shall compile fabrication records in digital form.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-280
+STATUS: Draft
+KIND: Functional
+TITLE: Certificate linking
+STATEMENT: The Service shall link material certificates to welds.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-281
+STATUS: Draft
+KIND: Functional
+TITLE: Flange management
+STATEMENT: The Service shall keep bolting data and tightening records per flange connection.
+RATIONALE: Uses SRD-086.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-10
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-282
+STATUS: Draft
+KIND: Functional
+TITLE: Completions
+STATEMENT: The Service shall track the completion, inspection and approval of planned work.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-283
+STATUS: Draft
+KIND: Functional
+TITLE: Punch lists
+STATEMENT: The Service shall track each Punch Item from recording through assignment to closure.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-08
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-284
+STATUS: Draft
+KIND: Functional
+TITLE: System handover
+STATEMENT: The Service shall track the handover of systems to operations.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-09
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-285
+STATUS: Draft
+KIND: Functional
+TITLE: Start-up readiness
+STATEMENT: The Service shall track the readiness of Units for start-up.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-11
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-286
+STATUS: Draft
+KIND: Functional
+TITLE: Closure check
+STATEMENT: When a User closes an Event, the Service shall check the completeness of the records of the Event.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-12
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[REQUIREMENT]
+UID: SRD-287
+STATUS: Draft
+KIND: Functional
+TITLE: Documentation control
+STATEMENT: The Service shall keep versions of close-out documents.
+SOURCE: docs/ideas/sto-suite-requirements.tex: QA-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: SYS-017
+
+[[/SECTION]]
